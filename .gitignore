@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+dist/
+*.log
+.DS_Store
+
+# Scenario answer keys stay on this machine.
+interim/scenarios/*/sealed.yaml
+interim/scenarios/*/rubric.yaml
+
+# Holds the sealed answers of the interim scenarios.
+interim/build_scenarios.py
+# Upload packages hold the sealed answers too.
+interim/packages/
+
+# Run state: holds run tokens.
+workspace/

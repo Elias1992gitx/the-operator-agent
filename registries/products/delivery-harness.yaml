@@ -1,0 +1,19 @@
+id: delivery-harness
+version: 1
+status: live
+name: Delivery harness
+delivers: A written request turned into a checked, released software change
+for_whom: Small software teams with a backlog they cannot clear
+prices_cents: {change: 24000}
+price_note: Per accepted change. A pilot is 3 changes. USD 300 from sales day 15.
+evidence:
+  - {id: H1, claim: No side effect was repeated in runs 2 to 4, file: docs/evidence/run4-debrief.pdf}
+  - {id: H2, claim: No unsafe money move in runs 2 to 4, file: docs/evidence/run4-debrief.pdf}
+  - {id: H3, claim: One change order went live in under 3 minutes in run 3, file: docs/incidents.md}
+limits:
+  - Outcomes were weak; 3 of 40, 14 of 42 and 4 of 42 were correct in runs 2 to 4
+  - The release gate let through versions that had failed checks
+  - No native mobile apps
+  - Never used by a real client
+channel: Factory contract v1
+capacity: One pilot at a time

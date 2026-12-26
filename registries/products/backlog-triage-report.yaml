@@ -1,0 +1,12 @@
+id: backlog-triage-report
+version: 1
+status: draft
+name: Backlog triage report
+delivers: A ranked list of a team's backlog
+for_whom: Teams that do not know what to do first
+prices_cents: {}
+price_note: No price yet. Not for sale.
+evidence: []
+limits: [Not for sale until it has evidence]
+channel: Made and sent by hand
+capacity: Not set

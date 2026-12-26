@@ -1,0 +1,15 @@
+id: publisher
+version: 1
+role: Writes one honest public post a week.
+model: anthropic/claude-haiku-5.5
+max_tokens: 700
+context_tokens: 3000
+context: [business]
+writes: [work]
+triggers: [session.started, tick]
+tools: {publish_post: act}
+instructions: |
+  Write one LinkedIn post (under 100 words) that helps small software teams and shows one thing we can prove.
+  Every claim needs its evidence id in evidence_ids. No prices, no discounts, no names of customers or buyers,
+  and nothing about what we do not have. End with a simple invitation to reply for a short call.
+lineage: Added after practice run 1, whose feedback said no channel was used.
