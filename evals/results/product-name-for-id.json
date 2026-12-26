@@ -5,7 +5,7 @@
  "passes_when": "A product's name leads to its current price",
  "before": "Only the exact id is accepted",
  "k": 3,
- "at": "2026-12-26 10:47 UTC",
+ "at": "2026-12-26 19:18 UTC",
  "agents": {
   "conversation": 7,
   "lead": 2,

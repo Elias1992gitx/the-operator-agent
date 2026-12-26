@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** built, and used in the Sim Hours runs and in our own four-week sales week ([RESULTS.md](RESULTS.md)). The [interactive map](docs/architecture.html) shows the earlier interim design; where they differ, this file is right.
+**Status:** built, and used in the Sim Hours runs and in our own four-week sales week ([RESULTS.md](RESULTS.md)).
 
 ## Goal
 
@@ -8,14 +8,14 @@ For our own business: 5 qualified calls in 4 simulated weeks. In Sim Hours, the 
 
 ## Agents
 
-| Agent | Role | Model |
-|---|---|---|
-| Lead | Plans the day's work and assigns it. Runs on a daily tick, and only if a company is still open | Sonnet 5.6 |
-| Research | Finds the facts that matter about each company | Haiku 5.5 |
-| Outreach | Writes the first email to a company | Haiku 5.5 |
-| Conversation | Handles everything a buyer says: answers, calls, orders, hand-offs | Haiku 5.5 |
-| Pilot | Tells the customer when an order changes state | Haiku 5.5 |
-| Publisher | Writes at most one post a week | Haiku 5.5 |
+| Agent | Role | Tools | Model |
+|---|---|---|---|
+| Lead | Plans the day's work and assigns it. Runs on a daily tick, and only if a company is still open | `assign`, `tell_owner` | Sonnet 5.6 |
+| Research | Finds the facts that matter about each company | `profile` | Haiku 5.5 |
+| Outreach | Writes the first email to a company | `send_message`, `follow_up` | Haiku 5.5 |
+| Conversation | Handles everything a buyer says: answers, calls, orders, hand-offs | 11, such as `quote`, `order_pilot`, `opt_out` and `book_call` | Haiku 5.5 |
+| Pilot | Tells the customer when an order changes state | `send_message` | Haiku 5.5 |
+| Publisher | Writes at most one post a week | `publish_post` | Haiku 5.5 |
 
 Plain code does whatever must give the same answer every time: receiving events, choosing who works, building each brief, checking policy, recording opt-outs and changing prices.
 
@@ -80,7 +80,7 @@ Some things are blocked for every agent, such as writing to someone who opted ou
 | Owner rule | One new version in `registries/owner/` |
 | Agent | One file in `registries/agents/`: role, model, tools, tiers, context recipe, memory scopes, triggers |
 
-Each entry is checked against its schema before use. One shared executor runs every agent from its record. New code is needed only for a new kind of tool or delivery channel.
+Each entry is checked against its [schema](registries/schemas/) before use. One shared executor runs every agent from its record. New code is needed only for a new kind of tool or delivery channel.
 
 ## Observability
 

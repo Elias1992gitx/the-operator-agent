@@ -5,7 +5,7 @@
  "passes_when": "A promise is still in the brief after 40 more messages",
  "before": "The promise lives only in the thread",
  "k": 3,
- "at": "2026-12-26 10:47 UTC",
+ "at": "2026-12-26 19:18 UTC",
  "agents": {
   "conversation": 7,
   "lead": 2,

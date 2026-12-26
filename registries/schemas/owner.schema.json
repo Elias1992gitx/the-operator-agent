@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "FollowUps": {
+      "additionalProperties": false,
+      "properties": {
+        "most": {
+          "minimum": 0,
+          "title": "Most",
+          "type": "integer"
+        },
+        "days_apart": {
+          "minimum": 1,
+          "title": "Days Apart",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "most",
+        "days_apart"
+      ],
+      "title": "FollowUps",
+      "type": "object"
+    },
+    "Rule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "owner",
+        "scope",
+        "source"
+      ],
+      "title": "Rule",
+      "type": "object"
+    },
+    "Template": {
+      "additionalProperties": false,
+      "description": "Lines a first email must contain word for word. A new one waits for the owner.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "must_include": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Must Include",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "must_include"
+      ],
+      "title": "Template",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "goal": {
+      "title": "Goal",
+      "type": "string"
+    },
+    "measure": {
+      "title": "Measure",
+      "type": "string"
+    },
+    "calls_wanted": {
+      "exclusiveMinimum": 0,
+      "title": "Calls Wanted",
+      "type": "integer"
+    },
+    "waits_for_owner": {
+      "items": {
+        "enum": [
+          "template",
+          "quote",
+          "discount",
+          "pilot"
+        ],
+        "type": "string"
+      },
+      "title": "Waits For Owner",
+      "type": "array"
+    },
+    "follow_ups": {
+      "$ref": "#/$defs/FollowUps"
+    },
+    "first_emails_per_week": {
+      "exclusiveMinimum": 0,
+      "title": "First Emails Per Week",
+      "type": "integer"
+    },
+    "model_usd_per_day": {
+      "exclusiveMinimum": 0,
+      "title": "Model Usd Per Day",
+      "type": "number"
+    },
+    "may_resume": {
+      "items": {
+        "type": "string"
+      },
+      "title": "May Resume",
+      "type": "array"
+    },
+    "first_offer": {
+      "title": "First Offer",
+      "type": "string"
+    },
+    "templates": {
+      "items": {
+        "$ref": "#/$defs/Template"
+      },
+      "title": "Templates",
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "minItems": 10,
+      "title": "Rules",
+      "type": "array"
+    },
+    "lineage": {
+      "title": "Lineage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "name",
+    "goal",
+    "measure",
+    "calls_wanted",
+    "waits_for_owner",
+    "follow_ups",
+    "first_emails_per_week",
+    "model_usd_per_day",
+    "may_resume",
+    "first_offer",
+    "templates",
+    "rules",
+    "lineage"
+  ],
+  "title": "Owner",
+  "type": "object"
+}

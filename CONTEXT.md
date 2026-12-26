@@ -31,6 +31,19 @@ No brief passed its budget. Sizes are estimates: about 4 characters per token. S
 
 The publisher did not run: our own business has no channel for public posts.
 
+## What each agent may write back
+
+| Agent | Memory scope | What it writes |
+|---|---|---|
+| Lead | Work | Assignments, and one lesson per scored campaign |
+| Research | Prospect | Facts about a company and its people |
+| Outreach | Work | Sent messages, follow-ups |
+| Conversation | Prospect, work | Facts, promises, follow-ups, sent messages, orders |
+| Pilot | Work | Sent messages |
+| Publisher | Work | Its post |
+
+The scopes are the `writes` field of each file in `registries/agents/`. No agent can write business memory: only code does, after an owner's change.
+
 ## Forms
 
 | Part | Form | Why |

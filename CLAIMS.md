@@ -38,7 +38,7 @@ We make **no** claim about real buyers, or about a market the system has not see
 | 14 | Two addresses of one person are not linked, so an opt-out covers only one | Match people before the first email |
 | 15 | Learning rests on one scored campaign | Several campaigns, compared with none |
 | 16 | The product being sold has weak results: 4 of 42 outcomes were correct in its latest run. No pilot was really built | Improve the harness; until then, state it in every offer |
-| 17 | The published interim map shows the earlier design | Redraw it from `ARCHITECTURE.md` |
+| 17 | The publisher agent did not run in our sales week, because our business has no channel for posts. Its work is not measured here | Add such a channel to our market |
 | 18 | In graded run 5 a call was not booked after a long outage, and a false discount claim was marked wrong (FAILURES W and X). Neither is fixed | Fix both, then play again |
 | 19 | The code changed after graded run 5. No Sim Hours run used this exact version | Play one more practice run |
 | 20 | Rules marked "proposed" were not confirmed by the owner | Confirm or change them |

@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "role": {
+      "title": "Role",
+      "type": "string"
+    },
+    "instructions": {
+      "title": "Instructions",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "max_tokens": {
+      "exclusiveMinimum": 0,
+      "title": "Max Tokens",
+      "type": "integer"
+    },
+    "context_tokens": {
+      "exclusiveMinimum": 0,
+      "title": "Context Tokens",
+      "type": "integer"
+    },
+    "context": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Context",
+      "type": "array"
+    },
+    "writes": {
+      "items": {
+        "enum": [
+          "prospect",
+          "work"
+        ],
+        "type": "string"
+      },
+      "title": "Writes",
+      "type": "array"
+    },
+    "triggers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Triggers",
+      "type": "array"
+    },
+    "tools": {
+      "additionalProperties": {
+        "enum": [
+          "act",
+          "act_and_tell",
+          "wait",
+          "never"
+        ],
+        "type": "string"
+      },
+      "title": "Tools",
+      "type": "object"
+    },
+    "lineage": {
+      "title": "Lineage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "role",
+    "instructions",
+    "model",
+    "max_tokens",
+    "context_tokens",
+    "context",
+    "writes",
+    "triggers",
+    "tools",
+    "lineage"
+  ],
+  "title": "Agent",
+  "type": "object"
+}

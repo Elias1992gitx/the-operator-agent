@@ -51,6 +51,12 @@ def desk(tmp_path, monkeypatch):
     return d
 
 
+def test_the_schema_files_match_the_code(tmp_path):
+    registry.write_schemas(tmp_path)
+    for new in (tmp_path / "schemas").iterdir():
+        assert new.read_text() == (registry.ROOT / "schemas" / new.name).read_text()
+
+
 def test_the_price_comes_from_the_entry_and_its_day():
     price = lambda day: {p["product_id"]: p["price_cents"] for p in registry.business("noor-haddad", day)["prices"] if p["is_pilot"]}  # noqa: E731
     assert price(14) == {"delivery-harness": 72000, "backlog-triage-report": 15000}

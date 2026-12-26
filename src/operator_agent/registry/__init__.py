@@ -3,6 +3,7 @@
 A new product, rule or agent is a new entry here, not new code.
 """
 
+import json
 from pathlib import Path
 from typing import Any, Literal
 
@@ -116,6 +117,13 @@ def load(kind: str, schema: type[Entry], root: Path = ROOT) -> dict[str, Entry]:
             raise ValueError(f"{path.name}: the id must match the file name")
         entries[entry.id] = entry
     return entries
+
+
+def write_schemas(root: Path = ROOT) -> None:
+    """The models above are the source; these files are a readable copy. A test fails if they differ."""
+    (root / "schemas").mkdir(exist_ok=True)
+    for name, model in (("agent", Agent), ("product", Product), ("owner", Owner)):
+        (root / "schemas" / f"{name}.schema.json").write_text(json.dumps(model.model_json_schema(), indent=2) + "\n")
 
 
 def agents(root: Path = ROOT) -> dict[str, Agent]:

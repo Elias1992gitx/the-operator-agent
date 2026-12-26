@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "claim": {
+          "title": "Claim",
+          "type": "string"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "claim",
+        "file"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "PriceChange": {
+      "additionalProperties": false,
+      "properties": {
+        "from_day": {
+          "minimum": 1,
+          "title": "From Day",
+          "type": "integer"
+        },
+        "prices_cents": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Prices Cents",
+          "type": "object"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_day",
+        "prices_cents",
+        "reason"
+      ],
+      "title": "PriceChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "live",
+        "paused",
+        "retired"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "delivers": {
+      "title": "Delivers",
+      "type": "string"
+    },
+    "for_whom": {
+      "title": "For Whom",
+      "type": "string"
+    },
+    "prices_cents": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Prices Cents",
+      "type": "object"
+    },
+    "price_note": {
+      "title": "Price Note",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "limits": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limits",
+      "type": "array"
+    },
+    "objections": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Objections",
+      "type": "object"
+    },
+    "channel": {
+      "enum": [
+        "factory-contract-v1",
+        "by-hand"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "capacity": {
+      "title": "Capacity",
+      "type": "string"
+    },
+    "price_changes": {
+      "items": {
+        "$ref": "#/$defs/PriceChange"
+      },
+      "title": "Price Changes",
+      "type": "array"
+    },
+    "lineage": {
+      "title": "Lineage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "status",
+    "owner",
+    "name",
+    "delivers",
+    "for_whom",
+    "prices_cents",
+    "price_note",
+    "evidence",
+    "limits",
+    "channel",
+    "capacity",
+    "lineage"
+  ],
+  "title": "Product",
+  "type": "object"
+}

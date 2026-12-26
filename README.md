@@ -59,7 +59,7 @@ The first command writes to `workspace/week`. The second runs the evals that nee
 | Path | Holds |
 |---|---|
 | `src/operator_agent/` | The system. Each package's docstring says what it is for |
-| `registries/` | Owner, product and agent entries (one YAML file each) |
+| `registries/` | Owner, product and agent entries (one YAML file each), and their schemas |
 | `interim/` | Copies of the Sim Hours world and scenarios |
 | `market/` | 30 simulated teams, the owner's script and a sample report |
 | `memory/` | Memory at the end of each simulated week |
@@ -73,7 +73,25 @@ The first command writes to `workspace/week`. The second runs the evals that nee
 - **Framework:** our own small runtime in Python, with the `mcp` library for connections.
 - **Models, through OpenRouter:** Claude Sonnet 5.6 for the lead's daily plan; Claude Haiku 5.5 for
   every other agent and check. Calls stop at a limit per run: USD 0.70 unless `RUN_HARD_USD` changes it.
-- **Reused code:** `channels/relay.py` and `runtime/store.py` are adapted from our own
-  Week 2 project, the delivery harness, in a [separate repository](https://github.com/Elias1992gitx/trp2-week-2-harness).
+- **Reused code:** three files are adapted from our own Week 2 project, the delivery harness, in a
+  [separate repository](https://github.com/Elias1992gitx/trp2-week-2-harness): `channels/relay.py`,
+  `runtime/store.py` and `agents/model.py`.
 - **AI help:** the code, the documents and the interim files were written with Claude Code,
   from the trainee's approved design.
+
+### Own parts
+
+Everything below was made for this project.
+
+| Part | Files |
+|---|---|
+| Agents and the executor that runs them | `agents/__init__.py`, `agents/actions.py`, `agents/operator.py`, `registries/agents/` |
+| Policy checks and tiers | `policy/` |
+| Context recipes and budgets | `context/` |
+| Memory: scopes, replace, forget | `memory/` |
+| Registries and their schemas | `registry/`, `registries/` |
+| Recovery: saved events, fixed ids for writes | `runtime/frontdoor.py`, `channels/market.py` |
+| Simulated market and owner's script | `sandbox/`, `market/` |
+| Traces, evals and tests | `observability/`, `traces/`, `evals/`, `tests/` |
+
+Paths without a top folder are inside `src/operator_agent/`.
