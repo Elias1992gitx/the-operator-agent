@@ -228,6 +228,7 @@ class Market:
                 if refused:
                     raise refused from None
                 log(f"{tool}: no answer ({error_name(e)})")
+                self._client = None  # the shared connection may be dead: later calls must not wait for it again
                 continue
             finally:
                 if time.monotonic() - started > SLOW_S:

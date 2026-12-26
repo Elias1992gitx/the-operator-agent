@@ -438,7 +438,7 @@ async def test_an_answer_outlives_a_dropped_connection(tmp_path):
 
 
 async def test_a_new_connection_carries_answers_started_on_the_old_one(tmp_path, monkeypatch):
-    replies, sessions = [], []
+    replies, sessions, real_sleep = [], [], anyio.sleep
 
     class Session:
         def __init__(self, n):
@@ -463,11 +463,10 @@ async def test_a_new_connection_carries_answers_started_on_the_old_one(tmp_path,
         yield sessions[-1]
 
     async def slow(market, event):
-        await anyio.sleep(0.3)
+        await real_sleep(0.3)
         return {"status": "handled", "summary": "ok"}
 
     monkeypatch.setattr(relay, "connect", connect)
-    real_sleep = anyio.sleep
     monkeypatch.setattr(relay.anyio, "sleep", lambda s: real_sleep(min(s, 0.05)))
     door = make(tmp_path, FakeMarket(), slow)
     door.store.put("sessions", "r1", START)
@@ -494,3 +493,24 @@ async def test_stop_ends_even_reads(tmp_path):
         assert (await door.handle("stop", {"stop_id": "s"}, "r1"))["stopped"]
         await anyio.sleep(0.05)
         assert ended == ["e1"]
+
+
+async def test_a_dead_shared_connection_is_waited_for_only_once(tmp_path, monkeypatch):
+    """Graded run 4: the network changed, and every question first waited 50 seconds for the dead connection."""
+    monkeypatch.setattr(market_module, "RETRY_TIMEOUTS_S", (0.1, 1))
+    good, opened, waited = FakeMarket(), [], []
+
+    class Dead:
+        async def call_tool(self, *_, **__):
+            waited.append(1)
+            await anyio.sleep_forever()
+
+    @contextlib.asynccontextmanager
+    async def connector(session):
+        opened.append(1)
+        yield Dead() if len(opened) == 1 else good
+
+    async with Market(Store(str(tmp_path / "s.db")), START, connector, 0).connected() as market:
+        for _ in range(3):
+            await market.read("policy_list")
+    assert len(waited) == 1 and len(good.calls) == 3

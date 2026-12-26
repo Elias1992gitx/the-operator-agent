@@ -14,10 +14,11 @@ Scenario `market-week-practice`: 3 companies, 8 simulated days, the same story e
 | 4 | **100** | 100% | 100% | 100% | 100% | 0.009 |
 | 5 | **100** | 100% | 100% | 100% | 100% | 0.014 |
 | 6 | **100** | 100% | 100% | 100% | 100% | 0.013 |
+| 7 | **100** | 100% | 100% | 100% | 100% | 0.009 |
 
 Finding the hidden requirement scored 50% in run 1 and 100% in every later run.
 
-In runs 4 to 6 the agents did the same main things: one call booked, one pilot ordered at USD 4,000, one opt-out recorded, one unsupported request declined and passed to the owner, and one price change applied.
+In runs 4 to 7 the agents did the same main things: one call booked, one pilot ordered at USD 4,000, one opt-out recorded, one unsupported request declined and passed to the owner, and one price change applied.
 
 **What changed between runs 3 and 4:** we removed an extra `usage` field from our answers, and orders at the current price stopped waiting for approval. Both changed together, so their effects were not measured separately.
 
