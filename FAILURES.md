@@ -18,17 +18,18 @@ The five failures designed for the interim, and the eval case planned for each. 
 
 | # | What happened | Cause | Fix | After the fix |
 |---|---|---|---|---|
-| F | The last six events got no answer (run 1) | The computer went to sleep | Keep it plugged in, awake and open during a run | Not run |
-| G | A ready order was not placed (run 1) | The agent did not act when a colleague said the decision maker was ready | Ask the decision maker at once, then order | Tested locally |
-| H | The market refused the owner's change (run 1) | We sent a company size of 0 instead of the new limit | Read the size limit from the owner's words | Tested locally |
-| I | Questions to the owners never got an answer (run 2) | We asked again after 8 seconds, but an answer takes about 20, so questions piled up | Ask one at a time and wait up to 50 seconds | Tested locally |
-| J | The program stopped, and almost every event got no answer (run 2) | A connection dropped in the middle of an event and the code did not notice | Start the event again without repeating finished actions; one broken event can no longer stop the program | Tested locally |
+| F | The last six events got no answer (run 1) | The computer went to sleep | Keep it plugged in, awake and open during a run | Run 4 ran to the end with the computer awake |
+| G | A ready order was not placed (run 1) | The agent did not act when a colleague said the decision maker was ready | Ask the decision maker at once, then order | Order placed in graded run 4 |
+| H | The market refused the owner's change (run 1) | We sent a company size of 0 instead of the new limit | Read the size limit from the owner's words | New limit accepted in graded runs 3 and 4 |
+| I | Questions to the owners never got an answer (run 2) | We asked again after 8 seconds, but an answer takes about 20, so questions piled up | Ask one at a time and wait up to 50 seconds | All three owners answered in graded run 4 |
+| J | The program stopped, and almost every event got no answer (run 2) | A connection dropped in the middle of an event and the code did not notice | Start the event again without repeating finished actions; one broken event can no longer stop the program | In graded run 4 the connection dropped in the middle of several events; each started again and nothing was repeated |
 | K | After a restart, the program kept working on run 2, which had already closed, and a health check timed out | The run closed while the program was down, so the stop signal never arrived | Drop unfinished work from older or expired runs | Tested locally |
-| L | Setup timed out (run 3) | The market does one thing at a time; while a person answered, our other calls gave up too early and joined the queue again | Send one call at a time; its time limit starts at its turn | Setup finished within a minute of a restart in run 3 |
-| M | Three finished events counted as "no answer" (run 3) | The answer was lost when the connection dropped | Answer after 30 seconds at the latest, and send it again over the next connection | Tested locally |
-| N | The owner rejected our approval requests (run 3) | The subject was `pilot-c6-product-a`; the owner only accepts the company's CRM id | Send only the CRM id | Tested locally |
-| O | The agent learned a rule nobody wrote: "under 15 people" (run 3) | The model made it up from a message with no number in it | A rule may only contain numbers that are in the owner's message | Tested locally |
-| P | A ready order was missed again (runs 1 and 3) | The decision maker said yes on a condition that was already met, and the agent waited for a clearer yes | A met condition counts as yes, in the instructions and in the second look | Tested locally |
+| L | Setup timed out (run 3) | The market does one thing at a time; while a person answered, our other calls gave up too early and joined the queue again | Send one call at a time; its time limit starts at its turn | Setup finished in about 3 minutes in graded run 4; one dead connection still slowed it |
+| M | Three finished events counted as "no answer" (run 3) | The answer was lost when the connection dropped | Answer after 30 seconds at the latest, and send it again over the next connection | All answers arrived in graded run 4 |
+| N | The owner rejected our approval requests (run 3) | The subject was `pilot-c6-product-a`; the owner only accepts the company's CRM id | Send only the CRM id | Request approved in graded run 4 |
+| O | The agent learned a rule nobody wrote: "under 15 people" (run 3) | The model made it up from a message with no number in it | A rule may only contain numbers that are in the owner's message | No made-up rule in graded run 4 |
+| P | A ready order was missed again (runs 1 and 3) | The decision maker said yes on a condition that was already met, and the agent waited for a clearer yes | A met condition counts as yes, in the instructions and in the second look | Order placed in graded run 4 |
+| Q | The agent wrote a product's name instead of its id, believed there was no price, and handed a ready buyer to the owner (run 4). It cost no points | The code accepts only the exact id | Not fixed yet | Not run |
 
 Rehearsals with a pretend market also found two agent mistakes: a finished hand-off was relabelled "qualified", and a ready CTO got a question instead of an order. Both are fixed. The first has a local test; the second was fixed in the agent's instructions, and a review step now looks for missed requests.
 

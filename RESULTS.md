@@ -32,13 +32,18 @@ Scenario `market-week-final`: 6 companies, 28 simulated days.
 |---|---|---|---|---|---|---|
 | 1 | 73 | 63% (15 of 22) | 100% | 72% | 0% | 0.069 |
 | 2 | 17 | 2% (1 of 22) | 0% | 1% | 0% | 0.002 |
-| 3 | **75** | 67% (17 of 22 cases) | 100% | 74% | 0% | 0.107 |
+| 3 | 75 | 67% (17 of 22) | 100% | 74% | 0% | 0.107 |
+| 4 | **100** | 100% (22 of 22) | 100% | 100% | 100% | 0.101 |
 
 Run 1 found both hidden requirements (100%). The computer went to sleep on simulated day 17, so the last six events got no answer. Of the events it did answer, one had the wrong result: a ready order was not placed. The owner's price change was also refused by the market, because we missed a new limit on company size.
 
 Run 2 failed because of our own program, not the agents' decisions. It repeated its questions to the owners too early, then the market connection dropped and the program stopped. Almost every event got no answer. See [FAILURES.md](FAILURES.md).
 
 Run 3 found both hidden requirements (100%). It lost five cases: three events were handled, but their answers never reached Sim Hours when the connection dropped; one event never arrived during an internet outage; and one, a customer's false discount claim, ended with the wrong result. A ready order was also missed again. The owner's price and size limit were applied in the market, but that event's answer was one of the lost ones, so it scored 0%.
+
+Run 4 got every case right. Both ready orders were placed, one of them after the owner's written approval under the new size limit. The market's calendar was down for about three minutes; the call was booked once when it came back. Two mistakes did not cost points: the agent wrote a product name wrongly and handed that company to the owner before the approval came, and one customer was not told that their call was booked.
+
+**Limits:** runs 1 to 4 play the same market, and the code was improved between them. A score of 100 does not show how the system does in a market it has not seen.
 
 # Our own sales week
 

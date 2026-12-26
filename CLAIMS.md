@@ -20,7 +20,7 @@ We make **no** claim about markets the system has not seen. The practice story i
 
 | # | Gap | What would close it |
 |---|---|---|
-| 1 | The best graded run scored 73, and the computer slept during its last third | Play a full run with the computer awake |
+| 1 | One graded run scored 100, but the three before it scored 73, 17 and 75 on the same market | Play it again without changes, and play a market the system has not seen |
 | 2 | Noor's rules are saved but not connected: a run uses the market owner's rules | Load them for our own sales week |
 | 3 | The market has 4 companies and 10 people described; the brief asks for at least 30 teams | Build `market/` and the owner's script |
 | 4 | No sales week has run, so `memory/`, `traces/` and `RESULTS.md` hold no results | Run it |

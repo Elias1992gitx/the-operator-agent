@@ -6,7 +6,7 @@ in the sandbox.
 
 **Status:** the six agents, policy check, memory and recovery are built, and the system
 plays the Sim Hours practice market by itself. [RESULTS.md](RESULTS.md) has the scores.
-The first graded run scored 73. [CLAIMS.md](CLAIMS.md) lists every gap.
+The latest graded run scored 100; the three before it scored 73, 17 and 75. [CLAIMS.md](CLAIMS.md) lists every gap.
 
 ## Start
 
@@ -68,7 +68,7 @@ Sim Hours then sends the events, and the agents do the rest.
 - [x] Write the registry schemas and entries
 - [x] Build the agents, policy check, memory and recovery
 - [x] Play the graded market once
-- [ ] Improve the graded score
+- [x] Improve the graded score
 - [ ] Build the market (at least 30 teams) and the owner's script
 - [ ] Build and run the evals
 - [ ] Run the sales week, then add its results to `RESULTS.md`
