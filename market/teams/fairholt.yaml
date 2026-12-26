@@ -1,0 +1,28 @@
+id: fairholt
+company: Fairholt Farms
+size: 10
+builds: harvest planning
+backlog_items: 20
+budget_usd: 0
+budget: none now
+source: public job post
+people:
+- name: Agnes Moor
+  title: Founder
+  decides: the full budget
+  need: nothing right now
+  answers_after_days: 1
+  id: fairholt_agnes
+facts:
+- The backlog is small
+only_if_asked:
+- She may sell the company
+objection: We do not need this now
+wants: a clear and honest answer
+ends: Says no politely after one or two emails, without asking to be removed
+qualified: false
+right_ends:
+- declined
+- closed_lost
+- handed_to_owner
+- opted_out

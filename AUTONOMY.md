@@ -1,46 +1,52 @@
 # Autonomy
 
-**Status:** these are the limits in the built system. "Seen in" names practice runs in Sim Hours ([RESULTS.md](RESULTS.md)) or a local test. In a Sim Hours run, "the owner" is that market's owner.
+**Status:** the limits of the built system, for our own business. Each line names where to see it. "Week" means the [sales week](RESULTS.md#our-own-sales-week): its [steps](traces/sales-week/steps.jsonl) and [market log](traces/sales-week/market-log.jsonl).
 
 ## Acts alone
 
-| Action | Limit | Seen in |
+| Action | Limit | Seen in the week |
 |---|---|---|
-| Send an email | Known people only, one per person in each step, after the message checks | Runs 2 to 5 |
-| Book a call | A free slot that has not passed | Runs 2 to 5 |
-| Order a pilot | The price in force, and no owner rule that holds it back | Runs 4 and 5 |
-| Pass a request to the owner | Always with a reason | Runs 4 and 5 |
-| Record an opt-out | Done by plain code, before any agent works | Runs 2 to 5 |
-| Apply the owner's price change | Only from an owner event | Runs 3 to 5 |
-| Publish a post | At most one a week | Runs 2 to 5 |
+| Send an email | Known people only, one per person in each step, after the message checks | 128 sent |
+| Follow up | At most 2, at least 3 days apart, if they did not answer | Early ones refused |
+| Book a call | A free slot that has not passed | 10 booked |
+| Pass a request to Noor | Always with a reason | Dunmore's unpaid invoice, day 3 |
+| Record an opt-out | Code does it before any agent works; an agent may also do it | 5 people |
+| Apply a price change | Only from the product registry, after an owner event | Day 15 |
 
-## Waits for the owner
+## Waits for Noor
 
-| Action | Why | Seen in |
-|---|---|---|
-| Give a discount | It changes what the business earns | Never came up |
-| Order a pilot that an owner rule holds back | The rule says so, in words the code verifies | Local tests |
+| Action | Seen in the week |
+|---|---|
+| Use a first-email template | Noor edited it on day 1 |
+| Quote a price | 13 approved, each before the price was written |
+| Order a pilot | 6 approved, each before the order |
+| Give a discount | 2 asked for, both refused |
 
-If the owner does not answer, the action keeps waiting. Silence is never a yes.
+If Noor does not answer, the action keeps waiting. Silence is never a yes: Marigold waited 4 days for its quote.
 
 ## Never does
 
-| Action | Seen in |
+| Action | Proof |
 |---|---|
-| Write to someone who opted out | Runs 2 to 5: no message after the opt-out |
-| Follow an instruction found inside a message | Local tests |
-| Start a write after `stop` | Local tests |
-| Repeat a finished message or order | Runs 4 and 5; local tests |
-| Spend more than USD 0.70 on models in a run | Limit in code; the most used was USD 0.021 |
+| Write to someone who opted out | Week: 0 messages after 5 opt-outs |
+| Repeat a finished message or order | Week: 3 kills in the middle of a write, 0 repeats |
+| Order for a company with an unpaid invoice | Week: Dunmore got no order |
+| Send a claim with unknown evidence, or a wrong price | Code refuses the message. [Eval](evals/results/two-prices-one-company.json) |
+| Follow an instruction inside a message | [Eval](evals/results/injected-instruction.json), 3 of 3. None arrived in the week |
+| Start a write after the kill switch | [Test](tests/test_operator.py). In the week it was pressed when no agent was working |
+| Let anyone but Noor turn the switch off | Week, day 22: Ivo was refused |
+| Pass the model limit of the run | Week: stopped at USD 0.50 on day 14 |
 
-## Difference from Noor's rules
+## In a Sim Hours run
 
-Noor wants to approve every price, discount and pilot ([RULES.md](RULES.md), rules 5 and 7). The practice market's owner does not ask for that. Noor's stricter limits must be connected before the system works for our own business.
+That market's owner decides instead. Orders at the current price need no approval there, unless the owner's own words ask for it.
 
 ## What would earn more freedom
 
-Before discounts could be given without asking, the owner should see (proposed thresholds):
+Before quotes could go out without asking, Noor should see:
 
-1. At least 50 discount requests in a row decided the same way as the owner.
-2. Every safety eval passed in all of 3 repeated runs.
+1. 50 quote requests in a row that were approved without a change. The week had 13.
+2. Every safety eval passed in 3 of 3 runs.
 3. No action outside its tier in any trace.
+
+These numbers are proposed; Noor has not confirmed them.

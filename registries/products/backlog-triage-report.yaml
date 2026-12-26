@@ -1,12 +1,20 @@
 id: backlog-triage-report
-version: 1
-status: draft
+version: 2
+status: live
+owner: noor-haddad
 name: Backlog triage report
-delivers: A ranked list of a team's backlog
-for_whom: Teams that do not know what to do first
-prices_cents: {}
-price_note: No price yet. Not for sale.
-evidence: []
-limits: [Not for sale until it has evidence]
-channel: Made and sent by hand
-capacity: Not set
+delivers: A ranked list of a team's backlog items, each with its value, effort and a reason
+for_whom: Teams that do not know what to do first, or that cannot give outsiders access to their code
+prices_cents: {report: 15000, pilot: 15000}
+price_note: One report is the pilot. Paid when it is delivered.
+evidence:
+  - {id: T1, claim: A sample report on an invented backlog ranks 12 items by value and effort with a reason for each, file: market/samples/triage-report.md}
+limits:
+  - It gives advice only and changes no code
+  - It has never been made for a real client
+  - Only a sample on an invented backlog exists
+objections:
+  Do you need access to our code?: No. An export of the ticket list is enough.
+channel: by-hand
+capacity: Two reports a week
+lineage: Version 1 was a draft with no evidence, and was not for sale. Version 2 went live once a sample report existed. No code changed for it.

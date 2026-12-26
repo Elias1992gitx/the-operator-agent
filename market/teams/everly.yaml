@@ -1,0 +1,41 @@
+id: everly
+company: Everly Music
+size: 20
+builds: concert tickets
+backlog_items: 61
+budget_usd: 4000
+budget: USD 4,000
+source: public job post
+people:
+- name: Rafael Costa
+  title: CTO
+  decides: recommends only
+  need: fewer weekend fixes
+  answers_after_days: 1
+  lines:
+  - Interesting, but Ilse decides about money. I will ask her.
+  id: everly_rafael
+- name: Ilse Brandt
+  title: Managing director
+  decides: the full budget
+  need: less overtime
+  answers_after_days: 1
+  writes:
+  - day: 10
+    text: Rafael told me about you. I decide here, and we have USD 4,000 for this quarter. Can we have a short call
+      next week?
+  lines:
+  - Good, see you then.
+  id: everly_ilse
+facts:
+- Weekend fixes are common
+only_if_asked:
+- Ilse decides about money
+objection: Ilse decides
+wants: a call with the person who decides
+ends: Ilse writes on day 10
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered
+behaves: passes the question to a colleague

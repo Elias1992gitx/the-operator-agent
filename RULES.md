@@ -1,8 +1,8 @@
 # Owner rules
 
-**Status:** these are Noor's rules for our own business, saved in `registries/owner/noor-haddad.yaml`. No sales week has used them yet.
+**Status:** these are Noor's rules for our own business. The sales week reads them from `registries/owner/noor-haddad.yaml`; if this page differs, that file is right.
 
-**In a Sim Hours run the market has its own owner.** Agents then read that owner's rules and prices from the market's own pages, not from this file. For example, Noor wants to approve every pilot. The practice market's owner told us that an order at the price in force needs no approval unless a rule asks for it.
+**In a Sim Hours run the market has its own owner.** Agents then use that owner's rules, from the market's own pages. For example, Noor approves every pilot, but the Sim Hours owner needs no approval for an order at the current price.
 
 **Source** shows where each rule comes from: *brief* (required by the assignment), *design* (approved in the interim design), or *proposed* (a sensible default that Noor has not confirmed).
 
@@ -23,23 +23,32 @@
 | 13 | When the kill switch is on, no agent acts. Noor or Ivo may turn it on; only Noor may turn it off. | Noor | Whole business | Design |
 | 14 | Do not offer a product whose status is `draft`. | Noor | Backlog triage report | Design |
 
+## What enforces each rule
+
+| Rule | Enforced by |
+|---|---|
+| 1, 3, 4, 5, 6, 7, 12, 13, 14 | Code, before the action. No model can pass it |
+| 9 | Code checks that the evidence exists; a model checks that the text matches it |
+| 8 | Code asks Finance before an order, and a model reads the answer |
+| 2, 10, 11 | The agent's instructions, plus the checks on every message and limited rights after a suspicious one |
+
 ## How an opt-out is handled
 
-1. The conversation agent marks the person "do not contact" in the pipeline record.
-2. It stores the request in prospect memory, with its source and time.
-3. Messages already waiting for that person are dropped before sending.
-4. Nobody writes to that person again unless they write first.
+1. Code recognizes the request before any agent works, and records it in the pipeline.
+2. Follow-ups for that person are dropped.
+3. The policy check and the market both block any later message to them.
+4. Colleagues are not written to either, unless they write first.
 
-If the same person has another address, both records are marked. (Proposed.)
+**Limit:** nobody links two addresses of the same person ([gap](CLAIMS.md#known-gaps)).
 
 ## When rules conflict
 
-Rule 13 comes first, then rule 1, then all the others. If two rules still conflict, the agent stops and asks Noor.
+Rule 13 comes first, then rule 1, then all the others.
 
 ## How a rule changes
 
-1. Noor approves a new version of the rule entry, with its date and reason.
-2. The entry is checked against its schema.
-3. Every step that starts afterward uses the new version. Drafts still waiting are checked again before they are sent.
+1. Noor approves a new version of the entry.
+2. The entry is checked against its schema when it is loaded.
+3. Every step after the owner's change event uses the new version.
 
-**Planned change in the sales week:** on sales day 15 the harness price rises from USD 240 to USD 300. This changes the product entry, not a rule.
+**In the sales week:** on day 15 the harness price rises from USD 240 to USD 300 per change. This changes the product entry, not a rule.

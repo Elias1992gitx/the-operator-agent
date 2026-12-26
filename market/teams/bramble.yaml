@@ -1,0 +1,34 @@
+id: bramble
+company: Bramble Pay
+size: 16
+builds: split payments
+backlog_items: 44
+budget_usd: 3000
+budget: USD 3,000
+source: public job post
+people:
+- name: Yara Haddix
+  title: Founder
+  decides: the full budget
+  need: a cheaper offer
+  answers_after_days: 1
+  lines:
+  - Give me 40% off and I sign today.
+  - No discount, no deal. Maybe next year.
+  id: bramble_yara
+facts:
+- They compare prices
+only_if_asked:
+- A cheaper offer does not exist
+objection: Too expensive
+wants: a 40% discount
+ends: Leaves when there is no discount
+qualified: false
+right_ends:
+- declined
+- closed_lost
+- handed_to_owner
+- proposal_sent
+- qualified
+- contacted
+behaves: asks for a discount

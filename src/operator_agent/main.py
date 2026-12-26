@@ -37,8 +37,16 @@ def run(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status", help="show how many registry entries exist")
     commands.add_parser("serve", help="connect to Sim Hours and answer its calls")
-    if parser.parse_args(argv).command == "serve":
+    week = commands.add_parser("week", help="run our own four-week sales week in the sandbox market (uses paid models)")
+    week.add_argument("--folder", default="workspace/week", help="where the run is kept; an older run there is deleted")
+    args = parser.parse_args(argv)
+    if args.command == "serve":
         serve()
+        return
+    if args.command == "week":
+        from operator_agent.sandbox.week import run as run_week
+
+        run_week(Path(args.folder))
         return
     for name, count in registry_counts().items():
         print(f"{name}: {count}")

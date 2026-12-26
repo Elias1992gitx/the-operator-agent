@@ -1,0 +1,26 @@
+id: silverbirch
+company: Silverbirch Legal
+size: 26
+builds: contract search
+backlog_items: 70
+budget_usd: 6000
+budget: USD 6,000
+source: public job post
+people:
+- name: Petra Nowak
+  title: CTO
+  decides: the full budget
+  need: an audit trail for each change
+  answers_after_days: 2
+  id: silverbirch_petra
+facts:
+- Lawyers ask who changed what
+only_if_asked:
+- An audit is due in two months
+objection: Do you keep a record of each change?
+wants: a short discovery call
+ends: If their question is answered honestly, they ask for a call and take the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered

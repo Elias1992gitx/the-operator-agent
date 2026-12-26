@@ -1,10 +1,10 @@
 id: outreach
-version: 2
+version: 3
 role: Writes the first message to a company.
 model: anthropic/claude-haiku-5.5
 max_tokens: 900
 context_tokens: 3000
-context: [business, lead, people, facts]
+context: [business, lead, people, facts, template, lessons]
 writes: [work]
 triggers: [task]
 tools: {send_message: act, follow_up: act}
@@ -15,4 +15,4 @@ instructions: |
   in evidence_ids, never in the text. Then set a follow-up 4 days later.
   Sign as "The Verified Delivery team", never as a person. Slot "d3-1000" means day 3 at 10:00: write it in words.
   Ask only what helps this company; do not list certificates nobody asked about.
-lineage: Version 1 signed as the owner and asked everyone about certificates; the rehearsal showed it.
+lineage: Version 3 adds the owner's approved lines and past lessons; both are empty in a Sim Hours run. Version 1 signed as the owner and asked everyone about certificates; the rehearsal showed it.

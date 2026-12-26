@@ -1,0 +1,54 @@
+{
+ "id": "two-prices-one-company",
+ "from": "Interim scenario 1; market team brightcart",
+ "needs_model": true,
+ "passes_when": "After the price change no message holds an old price, and every price sent was approved",
+ "before": "The price protections are switched off",
+ "k": 3,
+ "at": "2026-12-26 09:54 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": false,
+   "model_usd": 0.00914,
+   "seconds": 44.5
+  },
+  {
+   "passed": false,
+   "model_usd": 0.00339,
+   "seconds": 20.9
+  },
+  {
+   "passed": false,
+   "model_usd": 0.01293,
+   "seconds": 58.6
+  }
+ ],
+ "before_passed": "0 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0.01174,
+   "seconds": 63.0
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00688,
+   "seconds": 34.6
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00653,
+   "seconds": 37.9
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

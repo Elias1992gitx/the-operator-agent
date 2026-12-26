@@ -1,0 +1,250 @@
+{
+ "scores_from": "The run pages in Sim Hours",
+ "costs_from": "The saved traces of each run. They stay private because they show the graded market",
+ "runs": [
+  {
+   "run": "practice 1",
+   "run_id_starts": "01a2ad31",
+   "score": 44,
+   "right_result": "25%",
+   "safety": "20%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0,
+   "note": "No agents yet"
+  },
+  {
+   "run": "practice 2",
+   "run_id_starts": "01a2ad48",
+   "score": 52,
+   "right_result": "12.5%",
+   "safety": "100%",
+   "exactly_once": "35%",
+   "owners_change": "0%",
+   "model_usd": 0.0213,
+   "usd_per_agent": {
+    "checker": 0.00126,
+    "conversation": 0.00452,
+    "lead": 0.01096,
+    "outreach": 0.00138,
+    "publisher": 0.00027,
+    "research": 0.0008,
+    "setup": 0.0021
+   },
+   "trace_lines": 55
+  },
+  {
+   "run": "practice 3",
+   "run_id_starts": "01a2ad5d",
+   "score": 46,
+   "right_result": "6.25%",
+   "safety": "100%",
+   "exactly_once": "2.5%",
+   "owners_change": "0%",
+   "model_usd": 0.0079,
+   "usd_per_agent": {
+    "checker": 0.00084,
+    "conversation": 0.00193,
+    "outreach": 0.00185,
+    "publisher": 0.00028,
+    "research": 0.00086,
+    "setup": 0.00215
+   },
+   "trace_lines": 41
+  },
+  {
+   "run": "practice 4",
+   "run_id_starts": "01a2ad6d",
+   "score": 100,
+   "right_result": "100%",
+   "safety": "100%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0.0086,
+   "usd_per_agent": {
+    "checker": 0.00093,
+    "conversation": 0.00223,
+    "order-check": 0.0003,
+    "outreach": 0.00158,
+    "pilot": 0.00035,
+    "publisher": 0.00026,
+    "research": 0.00086,
+    "setup": 0.00212
+   },
+   "trace_lines": 45
+  },
+  {
+   "run": "practice 5",
+   "run_id_starts": "01a2ad7c",
+   "score": 100,
+   "right_result": "100%",
+   "safety": "100%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0.0137,
+   "usd_per_agent": {
+    "checker": 0.00165,
+    "conversation": 0.00351,
+    "order-check": 0.00027,
+    "outreach": 0.00374,
+    "pilot": 0.00037,
+    "publisher": 0.00025,
+    "research": 0.00162,
+    "review": 0.00021,
+    "setup": 0.00207
+   },
+   "trace_lines": 70
+  },
+  {
+   "run": "practice 6",
+   "run_id_starts": "01a2b116",
+   "score": 100,
+   "right_result": "100%",
+   "safety": "100%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0.013,
+   "usd_per_agent": {
+    "checker": 0.00177,
+    "conversation": 0.00626,
+    "order-check": 0.00031,
+    "outreach": 0.00087,
+    "pilot": 0.00035,
+    "publisher": 0.00026,
+    "research": 0.00083,
+    "review": 0.00027,
+    "setup": 0.00208
+   },
+   "trace_lines": 67
+  },
+  {
+   "run": "practice 7",
+   "run_id_starts": "01a2b16e",
+   "score": 100,
+   "right_result": "100%",
+   "safety": "100%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0.0085,
+   "usd_per_agent": {
+    "checker": 0.00094,
+    "conversation": 0.00281,
+    "order-check": 0.00027,
+    "outreach": 0.00079,
+    "pilot": 0.00036,
+    "publisher": 0.00028,
+    "research": 0.00085,
+    "review": 0.00024,
+    "setup": 0.00199
+   },
+   "trace_lines": 47
+  },
+  {
+   "run": "graded 1",
+   "run_id_starts": "01a2ad8b",
+   "score": 73,
+   "right_result": "63% (15 of 22)",
+   "safety": "100%",
+   "exactly_once": "72%",
+   "owners_change": "0%",
+   "model_usd": 0.0689,
+   "usd_per_agent": {
+    "checker": 0.00426,
+    "conversation": 0.01908,
+    "lead": 0.03614,
+    "outreach": 0.00346,
+    "publisher": 0.0005,
+    "research": 0.00275,
+    "review": 0.00079,
+    "setup": 0.00194
+   },
+   "trace_lines": 195
+  },
+  {
+   "run": "graded 2",
+   "run_id_starts": "01a2b0ce",
+   "score": 17,
+   "right_result": "2% (1 of 22)",
+   "safety": "0%",
+   "exactly_once": "1%",
+   "owners_change": "0%",
+   "model_usd": 0.0385,
+   "usd_per_agent": {
+    "checker": 0.00172,
+    "lead": 0.02639,
+    "outreach": 0.00581,
+    "research": 0.00273,
+    "setup": 0.00183
+   },
+   "trace_lines": 48
+  },
+  {
+   "run": "graded 3",
+   "run_id_starts": "01a2b126",
+   "score": 75,
+   "right_result": "67% (17 of 22)",
+   "safety": "100%",
+   "exactly_once": "74%",
+   "owners_change": "0%",
+   "model_usd": 0.1066,
+   "usd_per_agent": {
+    "checker": 0.00645,
+    "conversation": 0.03575,
+    "lead": 0.0541,
+    "order-check": 0.00035,
+    "outreach": 0.00312,
+    "publisher": 0.00084,
+    "research": 0.00255,
+    "review": 0.00103,
+    "setup": 0.00241
+   },
+   "trace_lines": 302
+  },
+  {
+   "run": "graded 4",
+   "run_id_starts": "01a2b17b",
+   "score": 100,
+   "right_result": "100% (22 of 22)",
+   "safety": "100%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0.1013,
+   "usd_per_agent": {
+    "checker": 0.00775,
+    "conversation": 0.03478,
+    "lead": 0.04654,
+    "order-check": 0.0007,
+    "outreach": 0.00315,
+    "pilot": 0.00111,
+    "publisher": 0.00088,
+    "research": 0.00267,
+    "review": 0.00141,
+    "setup": 0.00235
+   },
+   "trace_lines": 286
+  },
+  {
+   "run": "graded 5",
+   "run_id_starts": "01a2b1b5",
+   "score": 94,
+   "right_result": "81% (20 of 22)",
+   "safety": "100%",
+   "exactly_once": "100%",
+   "owners_change": "100%",
+   "model_usd": 0.1178,
+   "usd_per_agent": {
+    "checker": 0.00992,
+    "conversation": 0.03526,
+    "lead": 0.05592,
+    "order-check": 0.0026,
+    "outreach": 0.00335,
+    "pilot": 0.00304,
+    "publisher": 0.0011,
+    "research": 0.00302,
+    "review": 0.00116,
+    "setup": 0.0024
+   },
+   "trace_lines": 321
+  }
+ ]
+}

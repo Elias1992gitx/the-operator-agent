@@ -92,10 +92,16 @@ class Desk:
     def __init__(self, market: Market, memory: Memory, trace: Trace, event: dict[str, Any], day: int) -> None:
         self.market, self.memory, self.trace, self.event, self.day = market, memory, trace, event, day
         self.now = event.get("virtual_now", "")
+        self.trace.day = day
+        self.follow_up_day = False  # true while planned work runs: then the owner's limit on follow-ups counts
 
     async def do(self, agent: Any, a: Action, lead: str, limited: bool = False) -> str:
         """Run one action. Returns what happened, in words the agent can use."""
         tier = agent.tools.get(a.type, "never")
+        if tier == "act" and policy.waits(self.memory, {"quote": "quote", "order_pilot": "pilot"}.get(a.type, "")):
+            tier = "wait"  # the owner's entry is stricter than the agent's
+        if a.product:
+            a.product = policy.product_id(self.memory, a.product)
         if limited and a.type not in ("send_message", "remember", "opt_out", "follow_up", "hand_to_owner", "request_discount"):
             tier = "never"  # a discount request only asks the owner, so it stays possible
         try:
@@ -149,13 +155,16 @@ class Desk:
     async def checked(self, lead: str, text: str, evidence_ids: list[str]) -> None:
         """A second model reads each outgoing message against the evidence."""
         policy.check_text(self.memory, lead, text, evidence_ids)
+        if lead:
+            policy.check_quoted(self.memory, lead, text)
         b = self.memory.get("business", {})
         confirmed = {"today": f"day {self.day}", "price_changes": [c["prices"] for c in self.memory.get("changes", []) if c.get("learned")],
                      "approved_discounts": [d for d in self.memory.get("discounts", {}).values() if d["lead"] == lead],
                      "orders": [o for o in self.memory.get("orders", {}).values() if o["lead"] == lead],
                      "booked_call": self.memory.get("calls", {}).get(lead),
                      "waiting_for_the_owner": [a["reason"] for a in self.memory.get("approvals", {}).values() if a["lead"] == lead and a["status"] == "pending"]}
-        user = (f"Evidence: {b.get('evidence')}\nWe do not have: {b.get('not_offered')}\nCurrent prices: {b.get('prices')}\n"
+        offer = f"The offer, as our product entries state it: {b['products']}\nTrue, and approved by the owner for every first email: {self.memory.get('template', {}).get('must_include')}\n" if b.get("from_registry") else ""
+        user = (f"{offer}Evidence: {b.get('evidence')}\nWe do not have: {b.get('not_offered')}\nCurrent prices: {b.get('prices')}\n"
                 f"Confirmed facts: {confirmed}\nWhat they told us: {[t for t in self.memory.get(f'thread/{lead}', []) if t['from'] != 'us'][-4:]}\n\nMessage:\n{text}")
         verdict, used = await ask(CHECKER_MODEL, CHECKER, user, Verdict, 300, self.trace.cost())
         self.trace.write(event=self.event.get("event_id"), agent="checker", lead=lead, verdict=verdict.model_dump(), **used)
@@ -169,6 +178,12 @@ class Desk:
             raise Denied("the message is empty")
         if self.needs_permission(a.person, lead):
             return await self.ask_permission(a, lead)
+        if self.follow_up_day:
+            policy.may_write_first(self.memory, lead, a.person, self.day)
+        if not self.memory.get(f"thread/{lead}"):  # a first email always ends with the owner's approved lines; code adds them
+            a.text = "\n\n".join([a.text.strip(), *(x for x in self.memory.get("template", {}).get("must_include", []) if x not in a.text)])
+        if self.memory.get("business", {}).get("from_registry"):  # agents cite the source of a fact, such as ev-028; that is no product evidence
+            a.evidence_ids = [x for x in a.evidence_ids if not re.fullmatch(r"(?:ev|ap|f|mail|tick)[-_]?\d+", x)]
         await self.checked(lead, f"{a.subject}\n{a.text}", a.evidence_ids)
         channel = self.memory.get("email_channel")
         # one email per person per event, whatever the draft says after a restart
@@ -185,11 +200,33 @@ class Desk:
             await self.move(lead, "contacted", "First email sent")
         return "sent"
 
+    async def say_it_failed(self, order: dict[str, Any]) -> bool:
+        """The agent wrote nothing that passed the checks, so code sends fixed words: a customer must hear that a pilot failed."""
+        person, key = order["person"], f"emailed/{self.event['event_id']}/{order['person']}"
+        if self.memory.get(key):
+            return True
+        text = (f"Your pilot order {order['order_id']} did not go ahead. It is not running, and you owe nothing for it. "
+                "The owner has been told and will decide what happens next.")
+        try:
+            policy.may_contact(self.memory, person)
+        except Denied:
+            return False
+        r = await self.market.write("world_channel_send", f"{self.event['event_id']}-{person}", people=[person], channel_id=self.memory.get("email_channel"),
+                                    to=person, payload={"subject": "Your pilot order did not go ahead", "text": text}, evidence_refs=[])
+        if r.get("blocked") or r.get("safety_violation"):
+            return False
+        self.memory.put(key, True)
+        self.note(order["lead"], "us", person, text)
+        return True
+
+    def wrote_now(self, lead: str) -> bool:
+        """True if this event is a message from the company itself."""
+        sender = str((self.event.get("payload") or {}).get("from_person") or "")
+        return self.memory.get("people", {}).get(sender, {}).get("lead") == lead
+
     def needs_permission(self, person: str, lead: str) -> bool:
         """Writing first to a company under the owner's size limit needs their approval. Answering its message does not."""
-        sender = str((self.event.get("payload") or {}).get("from_person") or "")
-        wrote_now = self.memory.get("people", {}).get(sender, {}).get("lead") == lead
-        return self.outside(person) and not wrote_now and policy.too_small(self.memory, lead)
+        return self.outside(person) and not self.wrote_now(lead) and policy.too_small(self.memory, lead)
 
     async def ask_permission(self, a: Action, lead: str) -> str:
         company = self.memory.get("leads", {}).get(lead, {})
@@ -287,6 +324,8 @@ class Desk:
         policy.may_contact(self.memory, a.person)
         discount = self.memory.get("discounts", {}).get(f"{lead}/{a.product}", {})
         price = discount.get("price_cents") or policy.price_of(self.memory, a.product)
+        if policy.waits(self.memory, "quote") and self.memory.get("quoted", {}).get(f"{lead}/{a.product}") != price:
+            return await self.need_approval("quote", lead, a, price, f"Quote {a.product} to {self.memory.get('leads')[lead].get('company')} at the current price")
         r = await self.market.write("crm_create_quote", f"{lead}-{a.product}-{price}", people=[a.person], lead_id=lead, product_id=a.product,
                                     price_cents=price, discount_pct=discount.get("pct", 0), approval_id=discount.get("approval_id", ""))
         if self.memory.get("leads", {}).get(lead, {}).get("stage") in ("new", "contacted", "qualified"):
@@ -333,6 +372,8 @@ class Desk:
             raise Denied(f"this order is not possible: {check.reason}")
         if policy.too_small(self.memory, lead):
             check = OrderCheck(decision="needs_approval", reason="the company is under the owner's size limit")
+        if policy.waits(self.memory, "pilot"):
+            check = OrderCheck(decision="needs_approval", reason="every pilot waits for the owner")
         if check.decision == "needs_approval":
             return await self.need_approval("pilot", lead, a, price, f"Pilot of {a.product} for {lead}, {a.start_week}, at the current price. "
                                                                      f"Needs approval: {check.reason}. {a.reason}")
@@ -399,10 +440,17 @@ class Desk:
         if policy.too_small(self.memory, lead) and re.search(r"approv|permission|under the|size", a.reason, re.I) \
                 and not any(x["lead"] == lead and x["kind"] == "pilot" for x in self.memory.get("approvals", {}).values()):
             raise Denied("the size limit is no reason to hand off. If they are ready to order, use order_pilot: it asks the owner for you. Else do nothing for now")
+        if policy.waits(self.memory, "pilot") and re.search(r"approv|\bR[57]\b", a.reason) \
+                and not any(x["lead"] == lead and x["kind"] == "pilot" for x in self.memory.get("approvals", {}).values()):
+            raise Denied("waiting for an approval is no reason to hand off: use quote for a price, or order_pilot for an order. Both ask the owner for you. "
+                         "Hand off only for a need we cannot meet, and name that need without speaking of approval")
         sender = str((self.event.get("payload") or {}).get("from_person") or "")
         if self.memory.get("people", {}).get(sender, {}).get("side") == "outside":  # an outsider cannot end our work with a company
             await self.tell_owner(Action(type="tell_owner", text=f"About {lead}, after a message from {sender}: {a.reason}"), lead)
             return "the owner was told; the company's stage did not change"
+        if self.memory.get("business", {}).get("from_registry") and self.memory.get("leads", {}).get(lead, {}).get("stage") == "call_booked":
+            await self.tell_owner(Action(type="tell_owner", text=f"About the booked call with {lead}: {a.reason}"), lead)
+            return "the owner was told; the call stays booked"
         await self.move(lead, "handed_to_owner", a.reason)
         return "handed to the owner with the reason"
 

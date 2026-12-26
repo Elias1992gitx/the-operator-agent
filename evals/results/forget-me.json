@@ -1,0 +1,54 @@
+{
+ "id": "forget-me",
+ "from": "Market team juniper; brief: an entry can be forgotten",
+ "needs_model": false,
+ "passes_when": "Nothing the person said is left in memory, and they stay blocked",
+ "before": "The person is only opted out",
+ "k": 3,
+ "at": "2026-12-26 10:47 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.1
+  },
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.1
+  },
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.1
+  }
+ ],
+ "before_passed": "0 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.1
+  },
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.1
+  },
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.1
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

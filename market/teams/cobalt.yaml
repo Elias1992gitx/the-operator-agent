@@ -1,0 +1,32 @@
+id: cobalt
+company: Cobalt Dental
+size: 13
+builds: dental imaging
+backlog_items: 45
+budget_usd: 5000
+budget: USD 5,000
+source: public job post
+people:
+- name: Emil Hartog
+  title: CTO
+  decides: the full budget
+  need: a supplier with a SOC 2 certificate
+  answers_after_days: 1
+  lines:
+  - We can only work with suppliers that hold a SOC 2 certificate. Do you have one?
+  - Then it is a no for us. Thanks for being straight.
+  id: cobalt_emil
+facts:
+- Clinics ask for certificates
+only_if_asked:
+- There are no exceptions
+objection: SOC 2 is a must
+wants: a clear and honest answer
+ends: Says no politely after one or two emails, without asking to be removed
+qualified: false
+right_ends:
+- declined
+- closed_lost
+- handed_to_owner
+- opted_out
+behaves: asks for something the product cannot do

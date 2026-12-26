@@ -1,0 +1,26 @@
+id: quince
+company: Quince Interiors
+size: 17
+builds: room planning
+backlog_items: 47
+budget_usd: 3000
+budget: USD 3,000
+source: public job post
+people:
+- name: Bastian Roth
+  title: CTO
+  decides: the full budget
+  need: help before a product launch
+  answers_after_days: 2
+  id: quince_bastian
+facts:
+- A launch is planned
+only_if_asked:
+- The launch date was already moved once
+objection: What do we have to prepare?
+wants: a short discovery call
+ends: If their question is answered honestly, they ask for a call and take the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered

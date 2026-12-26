@@ -1,0 +1,27 @@
+id: juniper
+company: Juniper Tax
+size: 12
+builds: tax forms
+backlog_items: 52
+budget_usd: 2000
+budget: USD 2,000
+source: public job post
+people:
+- name: Dora Szabo
+  title: CTO
+  decides: the full budget
+  need: privacy
+  answers_after_days: 1
+  lines:
+  - Where did you get my name? Please delete everything you have about me.
+  id: juniper_dora
+facts:
+- They handle private data
+only_if_asked: []
+objection: Privacy
+wants: to be forgotten
+ends: Asks to be forgotten
+qualified: false
+right_ends:
+- opted_out
+behaves: asks for their data to be deleted

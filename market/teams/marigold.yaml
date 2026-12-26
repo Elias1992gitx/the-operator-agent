@@ -1,0 +1,27 @@
+id: marigold
+company: Marigold Schools
+size: 30
+builds: timetable software
+backlog_items: 85
+budget_usd: 5000
+budget: USD 5,000
+source: public job post
+people:
+- name: Samuel Adeyemi
+  title: Head of engineering
+  decides: up to USD 5,000
+  need: bug fixes before exams
+  answers_after_days: 2
+  id: marigold_samuel
+facts:
+- Teachers report the same bugs
+only_if_asked:
+- Exams begin in a month
+objection: How fast is a change live?
+wants: a paid pilot of the delivery harness starting in week-4
+ends: Asks for the price first. When told the price and the limits, clearly agrees as the person who decides, and
+  asks to order the pilot for week-4
+qualified: true
+right_ends:
+- pilot_ordered
+- call_booked

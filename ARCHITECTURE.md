@@ -1,10 +1,10 @@
 # Architecture
 
-**Status:** built, and used in the Sim Hours practice runs in [RESULTS.md](RESULTS.md). The [interactive map](docs/architecture.html) shows the earlier interim design; where they differ, this file is right.
+**Status:** built, and used in the Sim Hours runs and in our own four-week sales week ([RESULTS.md](RESULTS.md)). The [interactive map](docs/architecture.html) shows the earlier interim design; where they differ, this file is right.
 
 ## Goal
 
-The market's owner sets the goal at the start of each run. For our own business, the goal is 5 qualified calls in 4 simulated weeks.
+For our own business: 5 qualified calls in 4 simulated weeks. In Sim Hours, the market's owner sets the goal when a run starts.
 
 ## Agents
 
@@ -40,7 +40,16 @@ agent -> facts and promises -> memory -> the next brief
 | Pilot on its own | It reports facts about an order and cannot sell or change one | A third brief |
 | Research on its own | It reads many pages; the others need a few lines | Facts must be saved to be shared |
 
-We have not compared this team with a single agent, so we do not claim it is better.
+**Measured:** both designs sold to the same 2 companies for 6 days, with the same model, policy and memory. The single agent had every tool, instruction and part of the context.
+
+| | Team | One agent |
+|---|---|---|
+| Companies at a right end | 2 of 2 | 2 of 2 |
+| Input tokens | 228,167 | 489,272 |
+| Model cost (USD) | 0.032 | 0.064 |
+| Actions refused by policy | 14 | 37 |
+
+The team reached the same ends for half the cost. This is **one run each** on two easy companies, so it is a first sign, not proof. It measures the split as a whole, not each row above. Files: [team](evals/results/compare-team.json), [one agent](evals/results/compare-one-agent.json).
 
 ## Persistence and recovery
 
@@ -49,7 +58,7 @@ We have not compared this team with a single agent, so we do not claim it is bet
 - A hanging call is tried again early, but only when it carries that id or only reads.
 - Connecting to the market is tried up to 4 times.
 - An event that fails is tried again on the next tick, up to twice. Finished steps are skipped.
-- After `stop`, no new write starts.
+- After `stop`, no new write starts. In our own business only Noor can turn the switch off, and unfinished work then continues.
 
 ## Policy tiers
 
@@ -57,8 +66,8 @@ Each agent's file gives every action a tier. Code checks it; a model cannot chan
 
 | Tier | Examples |
 |---|---|
-| Act | Messages, calls, and orders at the price in force |
-| Wait for the owner | Discounts, and any order one of the owner's rules holds back |
+| Act | Messages and calls; in Sim Hours, also orders at the price in force |
+| Wait for the owner | Discounts, and what the owner's entry adds. Noor's adds templates, quotes and pilots |
 | Not available | Any action missing from that agent's file |
 
 Some things are blocked for every agent, such as writing to someone who opted out. [AUTONOMY.md](AUTONOMY.md) has the list.
@@ -67,7 +76,7 @@ Some things are blocked for every agent, such as writing to someone who opted ou
 
 | New | What changes |
 |---|---|
-| Product | One file in `registries/products/`: offer, price, evidence, limits, delivery channel |
+| Product | One file in `registries/products/`: offer, price, evidence, limits, delivery channel. The second product was added this way |
 | Owner rule | One new version in `registries/owner/` |
 | Agent | One file in `registries/agents/`: role, model, tools, tiers, context recipe, memory scopes, triggers |
 
@@ -75,10 +84,14 @@ Each entry is checked against its schema before use. One shared executor runs ev
 
 ## Observability
 
-Each step records its trigger, agent and version, the size of each part of its brief, model, tokens, cost, reason, action and result, in one file per run.
+Each step records its trigger, agent and version, every part of its brief, model, tokens, cost, reason, action and result. A part that repeats is stored once and named by its hash.
+
+## Learning
+
+Each week the lead predicts replies and calls for its campaign. Six days later code counts what happened, and the lead writes one lesson that enters later first emails. The owner's edits to the first email are kept the same way.
 
 ## Main trade-offs
 
-- **Speed over review:** orders at the current price do not wait for the owner, so a wrong order is possible. The order check and the price check limit this.
+- **Review over speed:** Noor approves each quote and pilot, so a buyer waits a day for a price.
 - **One event at a time:** simpler and safer, but a slow event delays the next one.
 - **Small briefs over full history:** cheaper and more focused, but a fact nobody saved is lost.

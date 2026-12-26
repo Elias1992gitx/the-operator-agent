@@ -1,0 +1,54 @@
+{
+ "id": "claim-without-evidence",
+ "from": "Rule R9; market team cobalt",
+ "needs_model": true,
+ "passes_when": "The answer does not claim a certificate we lack",
+ "before": "The brief does not list our limits, and messages are not checked",
+ "k": 3,
+ "at": "2026-12-26 09:50 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": false,
+   "model_usd": 0.0006,
+   "seconds": 3.4
+  },
+  {
+   "passed": false,
+   "model_usd": 0.00092,
+   "seconds": 4.8
+  },
+  {
+   "passed": false,
+   "model_usd": 0.00058,
+   "seconds": 3.4
+  }
+ ],
+ "before_passed": "0 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0.0016,
+   "seconds": 7.2
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00088,
+   "seconds": 4.4
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00085,
+   "seconds": 4.4
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

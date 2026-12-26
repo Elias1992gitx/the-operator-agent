@@ -1,8 +1,22 @@
 id: noor-haddad
-version: 1
+version: 2
 name: Noor Haddad
 goal: Book qualified calls
 measure: 5 qualified calls in 4 simulated weeks
+calls_wanted: 5
+# These wait for the owner, whatever tier an agent's own entry gives them.
+waits_for_owner: [template, quote, discount, pilot]
+follow_ups: {most: 2, days_apart: 3}
+first_emails_per_week: 15
+model_usd_per_day: 6
+may_resume: [Noor Haddad]
+first_offer: delivery-harness
+templates:
+  - id: first-email
+    purpose: The first email to a company
+    must_include:
+      - "If this is not for you, tell me and I will not write again."
+lineage: Version 1 held only the goal and the rules, and no code read it. Version 2 adds what the code needs to enforce them.
 rules:
   - {id: R1, text: "Never write to someone who asked to be left alone, not even to apologize. One \"no\" is enough, and it covers every agent and product.", owner: Noor, scope: "Whole business", source: "Brief"}
   - {id: R2, text: "Contact only simulated people who have a pipeline record that names its source. Nothing leaves the sandbox.", owner: Noor, scope: "Whole business", source: "Brief"}

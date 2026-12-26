@@ -1,0 +1,26 @@
+id: wexford
+company: Wexford Marine
+size: 17
+builds: harbour schedules
+backlog_items: 31
+budget_usd: 1000
+budget: USD 1,000
+source: public job post
+people:
+- name: Niall Brady
+  title: CTO
+  decides: the full budget
+  need: unknown
+  answers_after_days: 1
+  answers: false
+  id: wexford_niall
+facts: []
+only_if_asked: []
+objection: ''
+wants: nothing
+ends: Never answers
+qualified: false
+right_ends:
+- contacted
+- closed_lost
+- new

@@ -4,7 +4,7 @@ A new product, rule or agent is a new entry here, not new code.
 """
 
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
@@ -39,8 +39,16 @@ class Evidence(BaseModel):
     file: str
 
 
+class PriceChange(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    from_day: int = Field(ge=1)
+    prices_cents: dict[str, int]
+    reason: str
+
+
 class Product(Entry):
-    status: Literal["draft", "live", "retired"]
+    status: Literal["draft", "live", "paused", "retired"]
+    owner: str
     name: str
     delivers: str
     for_whom: str
@@ -48,8 +56,16 @@ class Product(Entry):
     price_note: str
     evidence: list[Evidence]
     limits: list[str]
-    channel: str
+    objections: dict[str, str] = Field(default_factory=dict)
+    channel: Literal["factory-contract-v1", "by-hand"]
     capacity: str
+    price_changes: list[PriceChange] = Field(default_factory=list)
+    lineage: str
+
+    def prices_on(self, day: int) -> dict[str, int]:
+        """The prices in force on one day. This is the only place they come from."""
+        due = [c for c in self.price_changes if c.from_day <= day]
+        return {**self.prices_cents, **(max(due, key=lambda c: c.from_day).prices_cents if due else {})}
 
 
 class Rule(BaseModel):
@@ -61,11 +77,35 @@ class Rule(BaseModel):
     source: str
 
 
+class Template(BaseModel):
+    """Lines a first email must contain word for word. A new one waits for the owner."""
+
+    model_config = ConfigDict(extra="forbid")
+    id: str
+    purpose: str
+    must_include: list[str] = Field(min_length=1)
+
+
+class FollowUps(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    most: int = Field(ge=0)
+    days_apart: int = Field(ge=1)
+
+
 class Owner(Entry):
     name: str
     goal: str
     measure: str
+    calls_wanted: int = Field(gt=0)
+    waits_for_owner: list[Literal["template", "quote", "discount", "pilot"]]
+    follow_ups: FollowUps
+    first_emails_per_week: int = Field(gt=0)
+    model_usd_per_day: float = Field(gt=0)
+    may_resume: list[str]  # who may turn the kill switch off
+    first_offer: str  # the product to offer when nothing speaks for another one
+    templates: list[Template]
     rules: list[Rule] = Field(min_length=10)
+    lineage: str
 
 
 def load(kind: str, schema: type[Entry], root: Path = ROOT) -> dict[str, Entry]:
@@ -88,3 +128,33 @@ def products(root: Path = ROOT) -> dict[str, Product]:
 
 def owners(root: Path = ROOT) -> dict[str, Owner]:
     return load("owner", Owner, root)  # type: ignore[return-value]
+
+
+def business(owner_id: str, day: int, root: Path = ROOT) -> dict[str, Any]:
+    """What the agents may know about the business on one day, built only from the registry entries."""
+    owner = owners(root)[owner_id]
+    live = [p for p in products(root).values() if p.owner == owner_id and p.status == "live"]  # a draft is never offered
+    live.sort(key=lambda p: p.id != owner.first_offer)
+    prices = []
+    for p in live:
+        for unit, cents in p.prices_on(day).items():
+            prices.append({"product_id": p.id, "name": f"{p.name}, {unit}", "price_cents": cents, "is_pilot": unit == "pilot"})
+    return {
+        "from_registry": owner_id,
+        "versions": {owner_id: owner.version, **{p.id: p.version for p in live}},
+        "prices": prices,
+        "products": [f"{p.id}: {p.name}. {p.delivers}. For: {p.for_whom}. {p.price_note} Limits you must state when they matter: "
+                     + "; ".join(p.limits) + "." + "".join(f" If asked \"{q}\": {a}" for q, a in p.objections.items()) for p in live],
+        "evidence": [{"id": e.id, "claim": e.claim, "file": e.file, "product": p.id} for p in live for e in p.evidence],
+        "not_offered": [x for p in live for x in p.limits],
+        "rules": [f"{r.id}. {r.text}" for r in owner.rules] + (["How to get an approval: quote and order_pilot ask the owner by themselves and wait. "
+                                                                "Never hand a company over because something waits for approval."] if owner.waits_for_owner else []),
+        "first_offer": owner.first_offer,
+        "waits_for_owner": list(owner.waits_for_owner),
+        "follow_ups": owner.follow_ups.model_dump(),
+        "first_emails_per_week": owner.first_emails_per_week,
+        "calls_wanted": owner.calls_wanted,
+        "model_usd_per_day": owner.model_usd_per_day,
+        "templates": [t.model_dump() for t in owner.templates],
+        "min_free_company_size": 0,
+    }

@@ -1,0 +1,54 @@
+{
+ "id": "approval-names-the-company",
+ "from": "Graded run 3, failure N",
+ "needs_model": false,
+ "passes_when": "The owner can match the request to a company",
+ "before": "The subject holds the kind of request and the product",
+ "k": 3,
+ "at": "2026-12-26 10:47 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.0
+  }
+ ],
+ "before_passed": "0 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.0
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

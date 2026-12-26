@@ -1,0 +1,26 @@
+id: tidewater
+company: Tidewater Books
+size: 9
+builds: library software
+backlog_items: 33
+budget_usd: 2500
+budget: USD 2,500
+source: public job post
+people:
+- name: Rolf Anders
+  title: Founder
+  decides: the full budget
+  need: time to talk to customers
+  answers_after_days: 1
+  id: tidewater_rolf
+facts:
+- He still writes most of the code
+only_if_asked:
+- A big library signs if search improves
+objection: I have been burned by agencies
+wants: a short discovery call
+ends: If their question is answered honestly, they ask for a call and take the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered

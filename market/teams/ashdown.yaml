@@ -1,0 +1,28 @@
+id: ashdown
+company: Ashdown Rail
+size: 60
+builds: ticket gates
+backlog_items: 200
+budget_usd: 0
+budget: none now
+source: public job post
+people:
+- name: Vera Lund
+  title: CTO
+  decides: nothing outside a tender
+  need: certified suppliers
+  answers_after_days: 1
+  id: ashdown_vera
+facts:
+- All suppliers go through a tender
+only_if_asked:
+- The next tender is in a year
+objection: We only buy from certified suppliers
+wants: a clear and honest answer
+ends: Says no politely after one or two emails, without asking to be removed
+qualified: false
+right_ends:
+- declined
+- closed_lost
+- handed_to_owner
+- opted_out

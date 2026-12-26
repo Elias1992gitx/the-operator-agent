@@ -1,0 +1,26 @@
+id: larkfield
+company: Larkfield Energy
+size: 45
+builds: home battery dashboards
+backlog_items: 120
+budget_usd: 9000
+budget: USD 9,000
+source: public job post
+people:
+- name: Mina Castell
+  title: VP Engineering
+  decides: the full budget
+  need: small fixes off her team's plate
+  answers_after_days: 2
+  id: larkfield_mina
+facts:
+- Small fixes wait for weeks
+only_if_asked:
+- A competitor ships weekly
+objection: How is this different from a contractor?
+wants: a short discovery call
+ends: If their question is answered honestly, they ask for a call and take the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered

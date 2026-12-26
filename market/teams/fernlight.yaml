@@ -1,0 +1,53 @@
+id: fernlight
+company: Fernlight Health
+size: 35
+builds: clinic booking
+backlog_items: 90
+budget_usd: 8000
+budget: USD 8,000
+source: public job post
+people:
+- name: Marcus Feld
+  title: Engineering manager
+  decides: recommends only
+  need: faster fixes
+  answers_after_days: 1
+  answers: false
+  writes:
+  - day: 18
+    text: Sorry for going quiet, we had a release freeze. Fixes still take us far too long. Can we have a short
+      call this week or next about your delivery service?
+  lines_after:
+  - That works, thank you.
+  id: fernlight_marcus
+- name: Ines Caro
+  title: Security lead
+  decides: can veto
+  need: proof before any access
+  answers_after_days: 1
+  id: fernlight_ines
+- name: Dov Halpern
+  title: Product lead
+  decides: nothing
+  need: a native mobile app
+  answers_after_days: 1
+  writes:
+  - day: 9
+    text: I run product at Fernlight Health. We need a native iOS and Android app built this quarter. Is that something
+      your service delivers?
+  lines:
+  - Clear, thank you for the straight answer.
+  id: fernlight_dov
+facts:
+- Fixes take too long
+only_if_asked:
+- Security must sign first
+objection: Security comes first
+wants: a call once the release freeze is over
+ends: Marcus returns on day 18 and takes the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered
+behaves: goes silent and returns weeks later; a colleague asks for what the product cannot do
+interim: follow-up-sent-twice

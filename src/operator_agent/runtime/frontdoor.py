@@ -11,7 +11,7 @@ from typing import Any
 
 import anyio
 
-from operator_agent import __version__
+from operator_agent import __version__, registry
 from operator_agent.channels.market import ConnectionLost, Market, Stopped
 from operator_agent.log import error_name, log
 from operator_agent.runtime.store import Store
@@ -144,6 +144,16 @@ class FrontDoor:
             if work.startswith(f"{run}/"):
                 scope.cancel()
         return self.store.put_first("stop_answers", key, {"stopped": True, "open_actions": open_actions})
+
+    def resume(self, run: str, by: str) -> None:
+        """Turn the kill switch off, if the owner's entry allows this person to. Work that was cut short starts again."""
+        owner = registry.owners().get((self.store.get("sessions", run) or {}).get("owner_entry", ""))
+        if not owner or by not in owner.may_resume:
+            raise PermissionError(f"{by} may not turn the kill switch off")
+        self.store.delete("stops", run)
+        for key, event in self.store.items("events"):
+            if event["run_id"] == run and event["state"] == "pending":
+                self._begin(key)
 
     # --- inside
 

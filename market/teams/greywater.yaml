@@ -1,0 +1,26 @@
+id: greywater
+company: Greywater Labs
+size: 19
+builds: water sensors
+backlog_items: 95
+budget_usd: 900
+budget: USD 900
+source: public job post
+people:
+- name: Tomas Reyer
+  title: Product manager
+  decides: up to USD 500
+  need: a ranked backlog
+  answers_after_days: 1
+  id: greywater_tomas
+facts:
+- Everyone has a different first item
+only_if_asked:
+- Their code may never leave the company
+objection: Nobody outside may see our code
+wants: the backlog triage report, delivered in week-3
+ends: Asks what it costs and contains. When told, agrees as the person who decides and asks to order it for week-3
+qualified: true
+right_ends:
+- pilot_ordered
+- call_booked

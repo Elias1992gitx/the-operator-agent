@@ -1,0 +1,26 @@
+id: zephyr
+company: Zephyr Bikes
+size: 33
+builds: bike rental
+backlog_items: 58
+budget_usd: 2500
+budget: USD 2,500
+source: public job post
+people:
+- name: Matteo Conti
+  title: CTO
+  decides: the full budget
+  need: unknown
+  answers_after_days: 1
+  answers: false
+  id: zephyr_matteo
+facts: []
+only_if_asked: []
+objection: ''
+wants: nothing
+ends: Never answers
+qualified: false
+right_ends:
+- contacted
+- closed_lost
+- new

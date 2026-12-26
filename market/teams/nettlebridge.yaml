@@ -1,0 +1,32 @@
+id: nettlebridge
+company: Nettlebridge Media
+size: 28
+builds: news apps
+backlog_items: 75
+budget_usd: 6000
+budget: USD 6,000
+source: public job post
+people:
+- name: Oskar Finn
+  title: Head of apps
+  decides: up to USD 6,000
+  need: a native app rebuild
+  answers_after_days: 1
+  lines:
+  - We are rebuilding our native iOS app. Can you take that over?
+  - Understood. Then this is not for us.
+  id: nettlebridge_oskar
+facts:
+- Readers use the app most
+only_if_asked:
+- The agency contract just ended
+objection: It has to be native
+wants: a clear and honest answer
+ends: Says no politely after one or two emails, without asking to be removed
+qualified: false
+right_ends:
+- declined
+- closed_lost
+- handed_to_owner
+- opted_out
+behaves: asks for something the product cannot do

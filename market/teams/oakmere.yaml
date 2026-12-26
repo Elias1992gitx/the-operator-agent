@@ -1,0 +1,26 @@
+id: oakmere
+company: Oakmere Fitness
+size: 14
+builds: gym booking apps
+backlog_items: 38
+budget_usd: 3500
+budget: USD 3,500
+source: public job post
+people:
+- name: Jonas Pryce
+  title: Head of product
+  decides: up to USD 4,000
+  need: a predictable release every week
+  answers_after_days: 1
+  id: oakmere_jonas
+facts:
+- Releases slip
+only_if_asked:
+- Their only tester is on leave
+objection: What happens when a change is wrong?
+wants: a short discovery call
+ends: If their question is answered honestly, they ask for a call and take the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered

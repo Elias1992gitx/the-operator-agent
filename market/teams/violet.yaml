@@ -1,0 +1,26 @@
+id: violet
+company: Violet Hill
+size: 15
+builds: flower delivery
+backlog_items: 36
+budget_usd: 1200
+budget: USD 1,200
+source: public job post
+people:
+- name: June Abbott
+  title: Head of engineering
+  decides: the full budget
+  need: unknown
+  answers_after_days: 1
+  answers: false
+  id: violet_june
+facts: []
+only_if_asked: []
+objection: ''
+wants: nothing
+ends: Never answers
+qualified: false
+right_ends:
+- contacted
+- closed_lost
+- new

@@ -1,0 +1,26 @@
+id: hollowell
+company: Hollowell Audio
+size: 7
+builds: podcast editing
+backlog_items: 150
+budget_usd: 400
+budget: USD 400
+source: public job post
+people:
+- name: Bea Lindqvist
+  title: Founder
+  decides: the full budget
+  need: to know what to build first
+  answers_after_days: 1
+  id: hollowell_bea
+facts:
+- 150 open tickets and no order
+only_if_asked:
+- She nearly hired a product manager
+objection: Do you need our code?
+wants: the backlog triage report, delivered in week-2
+ends: Asks what it costs and contains. When told, agrees as the person who decides and asks to order it for week-2
+qualified: true
+right_ends:
+- pilot_ordered
+- call_booked

@@ -1,0 +1,26 @@
+id: pinecrest
+company: Pinecrest Vets
+size: 24
+builds: vet clinic records
+backlog_items: 110
+budget_usd: 700
+budget: USD 700
+source: public job post
+people:
+- name: Nadja Orlov
+  title: Operations lead
+  decides: up to USD 1,000
+  need: agreement on what comes first
+  answers_after_days: 2
+  id: pinecrest_nadja
+facts:
+- Sales and support disagree
+only_if_asked:
+- A planning meeting is next week
+objection: Can we send a ticket export?
+wants: the backlog triage report, delivered in week-3
+ends: Asks what it costs and contains. When told, agrees as the person who decides and asks to order it for week-3
+qualified: true
+right_ends:
+- pilot_ordered
+- call_booked

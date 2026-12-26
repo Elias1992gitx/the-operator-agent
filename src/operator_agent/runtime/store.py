@@ -32,6 +32,9 @@ class Store:
         self.db.execute("INSERT OR IGNORE INTO kv VALUES (?, ?, ?)", (ns, key, json.dumps(value)))
         return self.get(ns, key)
 
+    def delete(self, ns: str, key: str) -> None:
+        self.db.execute("DELETE FROM kv WHERE ns = ? AND key = ?", (ns, key))
+
     def items(self, ns: str) -> list[tuple[str, Any]]:
         rows = self.db.execute("SELECT key, value FROM kv WHERE ns = ? ORDER BY rowid", (ns,))
         return [(k, json.loads(v)) for k, v in rows.fetchall()]

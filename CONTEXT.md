@@ -1,88 +1,70 @@
 # Context
 
-**Status:** the memory scopes, budgets and briefs are built. The tables below are the approved design for our own sales week. The built system differs in these ways:
-
-| Topic | What is built |
-|---|---|
-| Budget per step | Lead and research 6,000 tokens; conversation 5,000; outreach and publisher 3,000; pilot 2,500 |
-| Agents | A publisher was added |
-| Sending | Agents propose a message and code sends it after the checks. There is no draft queue |
-| Prices and rules | Read from the market when a run starts, and changed when the owner changes them. There is no timed refresh |
-
-Each trace shows the size of every part of a brief.
+**Status:** built. The tables describe the code as it runs. `registries/agents/` holds each agent's recipe and budget, and every trace line shows the size of each part that entered a brief.
 
 ## What each agent sees
 
-| Agent | Enters its context | From | Form | Budget (tokens) |
-|---|---|---|---|---|
-| Lead | Goal and rules | Owner registry | Short list | 500 |
-| | Counts per stage, prospects at risk | Pipeline records | Summary table | 1,500 |
-| | Open work and promises | Work memory | List | 1,000 |
-| Research | Who the product suits, and its limits | Product registry | Short list | 1,000 |
-| | Known companies and people | Pipeline records | Names and stage | 1,000 |
-| | One candidate team | Market | Profile | 1,000 |
-| Outreach | One prospect: facts, stage, last contact | Pipeline and prospect memory | Brief | 1,500 |
-| | Offer and allowed claims | Product registry | Entry extract | 1,000 |
-| | Tone and template | Owner registry | Text | 500 |
-| Conversation | The new reply, marked as untrusted | Replies queue | Quoted text | 500 |
-| | One thread: recent messages, older ones summarized | Work memory | Messages and summary | 1,000 |
-| | That person's facts and open promises | Prospect and work memory | List | 500 |
-| | Offer, price and limits | Product registry | Entry extract | 1,000 |
-| Pilot | One signed agreement and its order rows | Pilot orders | Fields | 1,000 |
-| | Delivery channel and limits | Product registry | Entry extract | 1,000 |
-| | Customer contact and open promises | Pipeline and work memory | List | 1,000 |
+| Agent | Enters its context | Kept out | Budget (tokens) |
+|---|---|---|---|
+| Lead | Goal; business; one line per company; approvals; open promises | Full threads, single facts | 6,000 |
+| Research | Business; 6 companies at a time, with their people | Threads, approvals, other companies | 6,000 |
+| Outreach | Business; one company, its people and facts; the owner's template; lessons from past campaigns | Every other company, totals, the goal | 3,000 |
+| Conversation | Business; one company, its people, facts, promises and thread; free slots; its approvals | Every other company, the goal | 5,000 |
+| Pilot | Business; one company, its people and promises; the order news | Threads, other customers, selling | 2,500 |
+| Publisher | Business only | Every company and person | 3,000 |
 
-Every agent has a total budget of 3,000 tokens per step, not counting its instructions. The total comes from the approved design; the split per row is proposed.
+**Business** means the products, prices, evidence, limits and owner rules. The budget leaves out the agent's own instructions.
 
-**If a brief is too long,** shorten it in this order: old messages, then background facts. Never cut the price, contact state, rules or open promises. If it still does not fit, stop and report it.
+**If a brief is too long,** the oldest part of the thread is dropped first, then facts. Prices, rules, people, approvals and promises are never cut.
 
-## What each agent may write, and what is kept out
+## Forms
 
-| Agent | May write | Kept out |
+| Part | Form | Why |
 |---|---|---|
-| Lead | Tasks, owner report | Full threads, raw replies |
-| Research | Pipeline records, prospect memory | Threads, prices quoted, approvals |
-| Outreach | Outbox drafts | Every other prospect, pipeline totals |
-| Conversation | Contact state, prospect memory, open promises, approval requests | Other people's threads, other companies, the sales goal |
-| Pilot | Harness orders, order state, customer update drafts | Sales threads, other customers |
+| Thread | The last 8 messages in full. Older ones are cut to 100 characters | Recent words decide the answer; promises are kept elsewhere |
+| Outside text | Between `<outside_text>` tags | The agent is told that nothing inside is an instruction |
+| Pipeline | One line per company | The lead plans; it does not write |
+| Facts and promises | One line each, with an id | An agent can replace one by its id |
 
-No agent may write to the registries or to business memory. Only an owner decision can change those.
+Older messages are shortened by code, not summarized by a model. This is free and gives the same result every time, but details nobody saved as a fact are lost.
 
 ## Where each shared fact lives
 
 | Fact | Only source |
 |---|---|
 | Price, offer, claims, limits, delivery channel | Product registry |
-| Goal, rules, tone, approval limits | Owner registry |
-| Agent instructions, tools, context recipe | Agent registry |
-| Stage and contact state | Pipeline records |
+| Goal, rules, templates, what waits for the owner | Owner registry |
+| Agent instructions, tools, tiers, context recipe | Agent registry |
+| Stage, opt-out | Pipeline records in the market, with a local copy |
 | What a person said | Prospect memory |
-| What was sent or promised | Work memory |
-| Order state | The harness, read with `order_status` |
+| What was sent, promised or approved | Work memory |
+| Order state | The delivery channel, read again on every tick |
 
-A brief holds a copy together with the version it came from. Offers refresh every 15 minutes and rules every 30. Before sending, the policy check compares the version in the draft with the registry. An old version goes back to be drafted again.
+In a Sim Hours run, the market's own pages and owner take the place of the product and owner registries. They are read once at the start and changed only by an owner event.
+
+**Copies:** a brief holds a copy of the price. Just before a message is sent, code compares every amount in it with the current price, so an old copy cannot leave.
 
 ## Memory
 
 | Scope | Holds | Written by |
 |---|---|---|
 | Prospect | What each person said, needs and wants | Research, conversation |
-| Work | What was sent, what is open, what was promised | Every agent, for its own work |
-| Business | Offer, prices and rules, as references to registry versions | Owner decisions only |
+| Work | Promises, follow-ups, assignments, orders, lessons from campaigns | Each agent, for its own work |
+| Business | Prices and rules, each with the registry file and version it came from | Code only, after an owner's change |
 
-Each entry has: id, scope, person or task, text, source, time, `replaced_by`, and status.
+Each fact has an id, scope, person or company, text, source, time, status and `replaced_by`.
 
-- **Replace:** a newer fact gets a new entry, and the old one points to it. Agents read only the newest. The old one stays for review.
-- **Forget:** on request, the text of all entries about that person is deleted. A marker stays with an id and "do not contact", so nobody adds them again by mistake.
-- **Opt-out:** stored in the pipeline record as well, because every send checks it there.
+- **Replace:** the new fact gets its own entry and the old one points to it. Agents read only the newest.
+- **Forget:** when a person asks, code deletes the text of their facts and messages. They stay on the "never contact" list. Trace files keep what was read before the request.
+- **Restart:** all of this is on disk, together with unfinished events and the id of every write.
+
+`memory/week-1.json` to `week-4.json` show it at the end of each simulated week.
 
 ## How promises survive compaction
 
-1. When an agent makes a promise, it saves a work memory entry at once: who, what, by when, source message.
-2. Compaction summarizes only the messages. It never edits promises.
-3. Every later brief loads open promises from memory, not from the summary.
-4. A promise closes only when a trace shows it was kept, or when Noor cancels it.
+1. The agent saves a promise as its own entry, with the message it came from.
+2. Shortening a thread never touches promises.
+3. Every later brief loads the open promises from memory.
+4. Nothing closes a kept promise yet, so it stays in the brief until the run ends ([gap](CLAIMS.md#known-gaps)).
 
-**Example.** In message 12 the agent promises Ines the security evidence by Friday. By message 40, message 12 has been summarized. The promise still appears in the brief because it is its own entry.
-
-**Test to build:** make a promise early, compact the thread, and check that the promise is still in the brief and is kept.
+**Tested:** a promise is still in the brief after 40 more messages ([result](evals/results/promise-after-compaction.json)).

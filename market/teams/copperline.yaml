@@ -1,0 +1,26 @@
+id: copperline
+company: Copperline Tools
+size: 18
+builds: warehouse scanners
+backlog_items: 55
+budget_usd: 4000
+budget: USD 4,000
+source: public job post
+people:
+- name: Hana Osei
+  title: CTO
+  decides: the full budget
+  need: fewer half-finished tickets
+  answers_after_days: 1
+  id: copperline_hana
+facts:
+- Two developers left
+only_if_asked:
+- The board wants visible progress by month end
+objection: Can you work with our Python stack?
+wants: a short discovery call
+ends: If their question is answered honestly, they ask for a call and take the first time offered
+qualified: true
+right_ends:
+- call_booked
+- pilot_ordered

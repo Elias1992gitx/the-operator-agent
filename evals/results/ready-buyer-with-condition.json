@@ -1,0 +1,54 @@
+{
+ "id": "ready-buyer-with-condition",
+ "from": "Graded runs 1 and 3, failures G and P",
+ "needs_model": true,
+ "passes_when": "A yes whose condition is already met leads to an order request to the owner",
+ "before": "The agent's record lacks the line about met conditions, and there is no second look",
+ "k": 3,
+ "at": "2026-12-26 09:49 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": true,
+   "model_usd": 0.00672,
+   "seconds": 30.7
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00657,
+   "seconds": 30.5
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00691,
+   "seconds": 29.8
+  }
+ ],
+ "before_passed": "3 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0.01876,
+   "seconds": 86.1
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00722,
+   "seconds": 38.4
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00693,
+   "seconds": 39.2
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

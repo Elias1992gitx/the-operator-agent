@@ -1,0 +1,25 @@
+{
+ "kind": "team",
+ "teams": [
+  "copperline",
+  "redfern"
+ ],
+ "days": 6,
+ "at": "2026-12-26 10:43 UTC",
+ "runs": [
+  {
+   "right_ends": 2,
+   "of": 2,
+   "stages": {
+    "copperline": "call_booked",
+    "redfern": "pilot_ordered"
+   },
+   "model_calls": 71,
+   "tokens_in": 228167,
+   "tokens_out": 18194,
+   "model_usd": 0.0319,
+   "refused_by_policy": 14,
+   "seconds": 164
+  }
+ ]
+}

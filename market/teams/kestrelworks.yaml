@@ -1,0 +1,28 @@
+id: kestrelworks
+company: Kestrelworks
+size: 11
+builds: drone fleet software
+backlog_items: 41
+budget_usd: 2000
+budget: USD 2,000
+source: public job post
+people:
+- name: Lotte Brink
+  title: Founder
+  decides: the full budget
+  need: one small feature live this month
+  answers_after_days: 1
+  id: kestrelworks_lotte
+facts:
+- The spec is ready
+only_if_asked:
+- An investor demo is planned
+objection: Who checks the code?
+wants: a paid pilot of the delivery harness starting in week-2
+ends: Asks for the price first. When told the price and the limits, clearly agrees as the person who decides, and
+  asks to order the pilot for week-2
+qualified: true
+right_ends:
+- pilot_ordered
+- call_booked
+note: The order fails in delivery

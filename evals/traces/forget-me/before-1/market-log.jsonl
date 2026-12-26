@@ -1,0 +1,3 @@
+{"day": 3, "tool": "crm_record_opt_out", "outcome": "done", "args": {"person_id": "juniper_dora", "reason": "Question\nPlease delete everything you have about me."}, "result": {"ok": true}, "key": "8a7fe946cca0"}
+{"day": 3, "tool": "crm_upsert_lead", "outcome": "done", "args": {"lead_id": "juniper", "stage": "opted_out", "reason": "juniper_dora asked not to be contacted"}, "result": {"ok": true, "lead_id": "juniper", "stage": "opted_out"}, "key": "c2d5acbfdf52"}
+{"day": 3, "event": "mail-1", "kind": "mail.received", "payload": {"lead_id": "juniper", "from_person": "juniper_dora", "subject": "Question", "body": "Please delete everything you have about me."}, "answer": "handled"}

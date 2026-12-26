@@ -24,6 +24,48 @@ def asks_to_stop(text: str) -> bool:
     return bool(_OPT_OUT.search(text)) and not _NOT_OPT_OUT.search(text)
 
 
+_FORGET = re.compile(
+    r"\b(?:delete|erase|remove|forget)\b[^.?!\n]{0,40}\b(?:you|we've|i've)\b[^.?!\n]{0,30}\b(?:have|hold|keep|know|store|stored|saved|told|gave|given)\b"
+    r"|\b(?:delete|erase|remove|forget)\b[^.?!\n]{0,40}\b(?:about me|on me|my (?:personal )?(?:data|details|information|records?))\b|\bforget (?:about )?me\b", re.I)
+
+
+def asks_to_forget(text: str) -> bool:
+    """A person wants what we know about them deleted. That is also a request to be left alone."""
+    return bool(_FORGET.search(text))
+
+
+def waits(memory: Memory, kind: str) -> bool:
+    """True if our own owner's entry says this kind of action waits for them. A Sim Hours market has no such entry."""
+    return kind in memory.get("business", {}).get("waits_for_owner", [])
+
+
+def may_write_first(memory: Memory, lead: str, person: str, day: int) -> None:
+    """The owner's limit on follow-ups to someone who has not answered."""
+    limit = memory.get("business", {}).get("follow_ups")
+    if not limit:
+        return
+    ours = []
+    for m in memory.get(f"thread/{lead}", []):
+        if m["from"] == person:
+            ours = []  # they answered, so the count starts again
+        elif m["to"] == person:
+            ours.append(m["day"])
+    if ours and day - ours[-1] < limit["days_apart"]:
+        raise Denied(f"the owner allows a follow-up only {limit['days_apart']} days after the last message; set a follow_up")
+    if len(ours) > limit["most"]:
+        raise Denied(f"they did not answer {len(ours)} messages, and the owner allows no more. Wait until they write")
+
+
+def check_quoted(memory: Memory, lead: str, text: str) -> None:
+    """A price may be written only after the owner approved it for this company."""
+    if not waits(memory, "quote"):
+        return
+    for product in {p["product_id"] for p in memory.get("business", {}).get("prices", [])}:
+        amounts = {p["price_cents"] for p in memory.get("business")["prices"] if p["product_id"] == product}
+        if amounts & money(text) and memory.get("quoted", {}).get(f"{lead}/{product}") != price_of(memory, product):
+            raise Denied(f"the owner must approve a price for this company first: use quote for {product} now, and write about the price once it is approved")
+
+
 def money(text: str) -> set[int]:
     """Every amount in a text, in cents."""
     return {round(float(n.replace(",", "")) * 100) * (1000 if k else 1) for n, k in _MONEY.findall(text)}
@@ -114,6 +156,16 @@ def check_stage(memory: Memory, lead: str, stage: str, day: int) -> None:
         raise Denied("too early to close a quiet company; set a follow_up instead")
     if now in ("call_booked", "handed_to_owner", "declined") and stage in ("new", "contacted", "qualified"):
         raise Denied(f"the company is already {now}; only a booked call or an order moves it on")
+
+
+def product_id(memory: Memory, said: str) -> str:
+    """The product an agent means. In graded run 4 it wrote the name beside the id, and no price was found."""
+    prices = memory.get("business", {}).get("prices", [])
+    ids = {p["product_id"] for p in prices}
+    if said in ids:
+        return said
+    meant = {i for i in ids if i.lower() in said.lower()} or {p["product_id"] for p in prices if said.lower() in p["name"].lower()}
+    return meant.pop() if len(meant) == 1 else said
 
 
 def price_after(memory: Memory, product: str, pct: int) -> int:

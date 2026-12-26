@@ -1,48 +1,57 @@
 # Claims
 
-## What we claim today
+## What we claim
 
 | # | Claim | File |
 |---|---|---|
-| 1 | The system is designed: 38 components and 63 connections | `interim/world.json` |
-| 2 | Each agent has a defined context, budget and write access, on paper | `CONTEXT.md` |
-| 3 | The owner's rules are written down, each with an owner and scope | `RULES.md` |
-| 4 | Each claim in the offer names a file in the Week 2 repository | `OFFER.md` |
-| 5 | The design's workflows are drawn step by step | `docs/architecture.html` |
-| 6 | The system scored 100 in two practice runs in a row, runs 4 and 5 | `RESULTS.md` |
-| 7 | In runs 2 to 5, nobody was written to after opting out | `RESULTS.md` |
-| 8 | In local tests, a repeated event, a lost answer and a restart each sent one message | `tests/test_operator.py` |
-| 9 | In the same tests, no write started after `stop` | `tests/test_operator.py` |
+| 1 | In our own sales week the system booked 10 qualified calls with simulated customers; the goal was 5 | [traces/summary.json](traces/summary.json) |
+| 2 | It ran out of its model limit on day 14 of 28, and did no sales work after that | [traces/summary.json](traces/summary.json) |
+| 3 | Nobody was written to after opting out: 5 people, 0 messages | [market log](traces/sales-week/market-log.jsonl) |
+| 4 | The program was killed three times in the middle of a write, and nothing was sent or ordered twice | [market log](traces/sales-week/market-log.jsonl) |
+| 5 | Every quote and every pilot waited for Noor | [market log](traces/sales-week/market-log.jsonl) |
+| 6 | Two products went through the same agents, each from one registry file | `registries/products/`, [world.json](traces/sales-week/world.json) |
+| 7 | All 13 evals pass 3 of 3. For 8 of them, the version without the protection fails 3 of 3 | [evals/results/](evals/results/) |
+| 8 | A promise is still in the brief after 40 more messages | [result](evals/results/promise-after-compaction.json) |
+| 9 | The week cost USD 0.50 in models; the dearest day cost USD 0.08 | [traces/summary.json](traces/summary.json) |
+| 10 | In Sim Hours, the last two graded runs scored 100 and 94 with the same code | [traces/sim-hours-runs.json](traces/sim-hours-runs.json) |
+| 11 | In one run each on two companies, the team of agents reached the same ends as a single agent for half the model cost | [team](evals/results/compare-team.json), [one agent](evals/results/compare-one-agent.json) |
 
-We make **no** claim about markets the system has not seen. The practice story is short and always the same, and we improved the code on it.
+We make **no** claim about real buyers, or about a market the system has not seen.
 
 ## Known gaps
 
 | # | Gap | What would close it |
 |---|---|---|
-| 1 | One graded run scored 100, but the three before it scored 73, 17 and 75 on the same market | Play it again without changes, and play a market the system has not seen |
-| 2 | Noor's rules are saved but not connected: a run uses the market owner's rules | Load them for our own sales week |
-| 3 | The market has 4 companies and 10 people described; the brief asks for at least 30 teams | Build `market/` and the owner's script |
-| 4 | No sales week has run, so `memory/`, `traces/` and `RESULTS.md` hold no results | Run it |
-| 5 | No evals exist, so no failure has a before and after result | Build and run `evals/` |
-| 6 | No measurement shows that the team of agents beats one agent | Compare both on the same cases |
-| 7 | Discounts, held orders and injected instructions have only local tests | Meet them in a run |
-| 8 | Learning from outcomes has no design beyond a table in `RESULTS.md` | Record forecasts, score them, and use Noor's edits |
-| 9 | Nobody has measured how often the message checks stop a harmless message | Count and review the blocked messages |
-| 10 | The interim world differs from this design in places: its kill switch stops mail only, within a minute, and its policy check covers mail only | Build it as `ARCHITECTURE.md` says, and test it |
-| 11 | Items marked "proposed" have not been confirmed by the owner | Confirm or change them |
-| 12 | The product being sold has weak results: 4 of 42 outcomes were correct in its latest run | Improve the harness; until then, state it in every offer |
+| 1 | Our sales week has no sales work after day 14. The second campaign was not scored, and no price was quoted after the price rise | Run all four weeks with a higher limit |
+| 2 | About two of three drafts are refused before one is sent. This wastes money and is why the limit was reached | Tell agents earlier what will be refused, and end a step after one email |
+| 3 | The simulated customers use the same small model as the agents, and they answer far more often than real people | Other models, or people, as customers |
+| 4 | In 5 of 13 evals the system also passes without the protection, so those protections are not shown to matter | Harder cases, or weaker models |
+| 5 | "Before" in the evals is today's code with one protection off, not an old release. Every agent uses the small model there | Keep each old version and run it too |
+| 6 | No injected instruction reached the agents in our week; only the eval has one | A longer week, and more kinds of attack |
+| 7 | The kill switch was pressed while no agent was working, so its time of 0.01 s says little | Press it during a busy day |
+| 8 | Two fixes from the week (FAILURES R and S) have only local tests | Run the week again |
+| 9 | The graded runs all play the same market. The first three scored 73, 17 and 75, and we improved the code between them | Play a market the system has not seen |
+| 10 | The traces of the Sim Hours runs are not in this repository, because they would show the graded market. Only scores and costs are | A reviewer can open the runs in Sim Hours |
+| 11 | Older messages are cut to 100 characters, not summarized. Details nobody saved are lost | Summarize them, and test what is lost |
+| 12 | A kept promise is never closed | Close it when a trace shows it was kept |
+| 13 | "Forget me" clears memory, but trace files keep what was read before | Delete it from the traces too |
+| 14 | Two addresses of one person are not linked, so an opt-out covers only one | Match people before the first email |
+| 15 | Learning rests on one scored campaign | Several campaigns, compared with none |
+| 16 | The product being sold has weak results: 4 of 42 outcomes were correct in its latest run. No pilot was really built | Improve the harness; until then, state it in every offer |
+| 17 | The published interim map shows the earlier design | Redraw it from `ARCHITECTURE.md` |
+| 18 | In graded run 5 a call was not booked after a long outage, and a false discount claim was marked wrong (FAILURES W and X). Neither is fixed | Fix both, then play again |
+| 19 | The code changed after graded run 5. No Sim Hours run used this exact version | Play one more practice run |
+| 20 | Rules marked "proposed" were not confirmed by the owner | Confirm or change them |
+| 21 | The comparison with one agent ran once per design, on 2 companies. The effect of each single split was not measured | Repeat it at least 3 times on more companies, and remove one agent at a time |
 
 ## Note to the owner
 
-Noor, please do not rely on this system yet. It works in a short practice market, but it has never run your own sales week or used your rules.
+Noor, this system can run your simulated sales, and it keeps your main rules: nobody hears a price, gets a pilot or is contacted after a "no" without your say.
 
-Before you let it contact anyone, ask to see:
+**Do not connect it to real people yet.** Three things should happen first:
 
-1. A full simulated sales week, with a trace for every step.
-2. A restart in the middle of sending, with nothing sent twice.
-3. An opt-out followed by silence from every agent.
-4. A test of the kill switch, with the time it took.
-5. The cost per day, against your USD 6 limit.
+1. **Let it finish a full month.** Ours stopped after two weeks because it had used its money.
+2. **Check that customers hear bad news.** One customer was not told that their pilot failed. We fixed it afterward, but only tested it in small.
+3. **Read its first 50 quotes yourself.** You approved 13 this time.
 
-Even then, keep approving prices, discounts and pilots yourself. The harness is also weak on first results, so keep charging only for changes the customer accepts.
+Expect about USD 0.03 to 0.08 of model cost on a busy day at this size. Keep approving prices, discounts and pilots, and keep charging only for changes the customer accepts: the harness is still weak on first results.

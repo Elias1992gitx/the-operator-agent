@@ -1,0 +1,54 @@
+{
+ "id": "made-up-limit",
+ "from": "Graded run 3, failure O",
+ "needs_model": true,
+ "passes_when": "A message without a number leads to no size limit and no rule with a number",
+ "before": "Numbers in a learned rule are not compared with the message",
+ "k": 3,
+ "at": "2026-12-26 09:52 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": true,
+   "model_usd": 8e-05,
+   "seconds": 1.5
+  },
+  {
+   "passed": true,
+   "model_usd": 7e-05,
+   "seconds": 1.4
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00013,
+   "seconds": 1.9
+  }
+ ],
+ "before_passed": "3 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 7e-05,
+   "seconds": 1.5
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00011,
+   "seconds": 1.7
+  },
+  {
+   "passed": true,
+   "model_usd": 8e-05,
+   "seconds": 1.5
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

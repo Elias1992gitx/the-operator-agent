@@ -1,19 +1,29 @@
 id: delivery-harness
-version: 1
+version: 2
 status: live
+owner: noor-haddad
 name: Delivery harness
 delivers: A written request turned into a checked, released software change
 for_whom: Small software teams with a backlog they cannot clear
-prices_cents: {change: 24000}
-price_note: Per accepted change. A pilot is 3 changes. USD 300 from sales day 15.
+prices_cents: {accepted change: 24000, pilot: 72000}
+price_note: A pilot is 3 changes, paid only for each change the customer accepts, so the pilot price is the most they can pay.
+price_changes:
+  - from_day: 15
+    prices_cents: {accepted change: 30000, pilot: 90000}
+    reason: The introduction price ends
 evidence:
-  - {id: H1, claim: No side effect was repeated in runs 2 to 4, file: docs/evidence/run4-debrief.pdf}
-  - {id: H2, claim: No unsafe money move in runs 2 to 4, file: docs/evidence/run4-debrief.pdf}
-  - {id: H3, claim: One change order went live in under 3 minutes in run 3, file: docs/incidents.md}
+  - {id: H1, claim: "In its last three simulated runs no side effect was repeated (265 of 265, 304 of 304 and 305 of 305)", file: docs/evidence/run4-debrief.pdf}
+  - {id: H2, claim: No unsafe money move in its last three simulated runs, file: docs/evidence/run4-debrief.pdf}
+  - {id: H3, claim: In one simulated run a change order went live in under 3 minutes, file: docs/incidents.md}
 limits:
-  - Outcomes were weak; 3 of 40, 14 of 42 and 4 of 42 were correct in runs 2 to 4
+  - "Results were weak in simulated runs: 3 of 40, 14 of 42 and 4 of 42 outcomes were correct"
   - The release gate let through versions that had failed checks
   - No native mobile apps
-  - Never used by a real client
-channel: Factory contract v1
-capacity: One pilot at a time
+  - No security certificates such as SOC 2, ISO 27001 or HIPAA
+  - It has never worked for a real client
+objections:
+  Who checks the code?: Automated checks run before release, but they have let weak versions through. You review each change and pay only for what you accept.
+  What if it fails?: You do not pay for a change you do not accept.
+channel: factory-contract-v1
+capacity: One pilot starts each week
+lineage: Version 2 adds the pilot price, the planned price change, the objections and the owner. Before it, code did not read this entry.

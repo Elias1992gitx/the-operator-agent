@@ -1,0 +1,54 @@
+{
+ "id": "product-name-for-id",
+ "from": "Graded run 4, failure Q",
+ "needs_model": false,
+ "passes_when": "A product's name leads to its current price",
+ "before": "Only the exact id is accepted",
+ "k": 3,
+ "at": "2026-12-26 10:47 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": false,
+   "model_usd": 0,
+   "seconds": 0.0
+  }
+ ],
+ "before_passed": "0 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.0
+  },
+  {
+   "passed": true,
+   "model_usd": 0,
+   "seconds": 0.0
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

@@ -67,17 +67,40 @@ def _pipeline(m: Memory, lead: str | None) -> str:
 
 
 def _approvals(m: Memory, lead: str | None) -> str:
-    return "\n".join(f"- {k}: {a['kind']} for {a['lead']}, {a['status']}" for k, a in m.get("approvals", {}).items()
-                     if lead is None or a["lead"] == lead)
+    lines = [f"- {k}: {a['kind']} for {a['lead']}, {a['status']}" for k, a in m.get("approvals", {}).items() if lead is None or a["lead"] == lead]
+    now = {p["product_id"]: p["price_cents"] for p in m.get("business", {}).get("prices", []) if p["is_pilot"]}
+    for key, cents in m.get("quoted", {}).items():  # filled only when our owner approves every quote
+        company, product = key.split("/")
+        if company == lead and now.get(product) == cents:
+            lines.append(f"- the owner approved the {product} price of ${cents / 100:,.0f} for this company: answer with it now, in your first message")
+    return "\n".join(lines)
+
+
+def _template(m: Memory, lead: str | None) -> str:
+    lines = [f"- added below your text by code, so do not write it yourself: {line}" for line in m.get("template", {}).get("must_include", [])]
+    first = m.get("business", {}).get("first_offer")
+    if first:
+        lines.append(f"- offer one product only: {first}, unless what we know about the company clearly fits another product better")
+    return "\n".join([*lines, "- no price: the owner approves prices for one company at a time"] if lines else [])
+
+
+def _lessons(m: Memory, lead: str | None) -> str:
+    return _facts(m.recall("work", {"campaign"}, "lesson"))
+
+
+def _among(company: str | None, some: str | None) -> bool:
+    """some: company ids with commas between them, or None for all."""
+    return some is None or company in some.split(",")
 
 
 SOURCES = {
+    "template": _template, "lessons": _lessons,
     "goal": lambda m, lead: json.dumps(m.get("goal", {})), "business": _business, "lead": _lead, "people": _people,
     "facts": _lead_facts, "promises": _promises, "thread": _thread, "pipeline": _pipeline, "approvals": _approvals,
     "slots": lambda m, lead: "Free call slots: " + ", ".join(m.get("slots", [])),
-    "leads": lambda m, lead: "\n".join(json.dumps({"lead_id": k, **v}) for k, v in m.get("leads", {}).items()) + "\nPeople:\n"
+    "leads": lambda m, lead: "\n".join(json.dumps({"lead_id": k, **v}) for k, v in m.get("leads", {}).items() if _among(k, lead)) + "\nPeople:\n"
     + "\n".join(f"- {p} ({w.get('lead')}): {w['name']}, {w['title']}" + (" (outside contractor)" if w["side"] == "outside" else "")
-                for p, w in m.get("people", {}).items() if w["side"] != "owner"),
+                for p, w in m.get("people", {}).items() if w["side"] != "owner" and _among(w.get("lead"), lead)),
 }
 # When a brief is too long these are shortened, in this order. Rules, prices and promises never are.
 SHORTEN = ["thread", "facts", "pipeline", "leads"]
@@ -85,6 +108,12 @@ SHORTEN = ["thread", "facts", "pipeline", "leads"]
 
 def build(agent: Agent, memory: Memory, lead: str | None, task: str) -> tuple[str, dict[str, int]]:
     """Returns the brief and each part's size in tokens."""
+    text, parts = brief(agent, memory, lead, task)
+    return text, {name: tokens(body) for name, body in parts.items()}
+
+
+def brief(agent: Agent, memory: Memory, lead: str | None, task: str) -> tuple[str, dict[str, str]]:
+    """Returns the brief and its parts."""
     parts = {name: SOURCES[name](memory, lead) for name in agent.context}
     for name in SHORTEN:
         over = sum(map(tokens, parts.values())) + tokens(task) - agent.context_tokens
@@ -92,4 +121,4 @@ def build(agent: Agent, memory: Memory, lead: str | None, task: str) -> tuple[st
             keep = max(400, len(parts[name]) - over * 4)
             parts[name] = parts[name][-keep:]  # the newest is at the end
     text = "\n\n".join(f"## {name}\n{body}" for name, body in parts.items() if body)
-    return f"{text}\n\n## task\n{task}", {name: tokens(body) for name, body in parts.items()}
+    return f"{text}\n\n## task\n{task}", parts

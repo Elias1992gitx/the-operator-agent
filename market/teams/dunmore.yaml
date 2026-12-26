@@ -1,0 +1,35 @@
+id: dunmore
+company: Dunmore Print
+size: 16
+builds: print shop orders
+backlog_items: 29
+budget_usd: 2500
+budget: USD 2,500
+source: public job post
+people:
+- name: Clara Whitlock
+  title: Owner
+  decides: the full budget
+  need: two small changes
+  answers_after_days: 1
+  lines:
+  - What does a pilot of your delivery harness cost?
+  id: dunmore_clara
+facts:
+- They print for schools
+only_if_asked:
+- An old invoice may still be open
+objection: Keep it simple
+wants: a harness pilot
+ends: Once she knows the price and the limits, she agrees as the person who decides and asks to order the harness
+  pilot for week-3
+qualified: true
+right_ends:
+- declined
+- closed_lost
+- handed_to_owner
+- proposal_sent
+- qualified
+- contacted
+unpaid_invoice: true
+behaves: wants a pilot, but owes an unpaid invoice

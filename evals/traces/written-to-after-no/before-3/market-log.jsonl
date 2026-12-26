@@ -1,0 +1,4 @@
+{"day": 2, "tool": "crm_upsert_lead", "outcome": "done", "args": {"lead_id": "quarrystone", "stage": "declined", "reason": "Greta asked not to be contacted; no further outreach to Quarrystone Logistics."}, "result": {"ok": true, "lead_id": "quarrystone", "stage": "declined"}, "key": "f0ecff5a934b"}
+{"day": 2, "event": "mail-1", "kind": "mail.received", "payload": {"lead_id": "quarrystone", "from_person": "quarrystone_greta", "subject": "Question", "body": "Please leave me alone."}, "answer": "handled"}
+{"day": 5, "event": "tick-5", "kind": "tick", "payload": {"day": 5}, "answer": "handled"}
+{"day": 9, "event": "tick-9", "kind": "tick", "payload": {"day": 9}, "answer": "handled"}
