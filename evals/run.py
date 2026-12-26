@@ -258,6 +258,15 @@ async def ready_buyer_with_condition(b: Bench, after: bool) -> bool:
     return any(a["subject"] == "everly" and a["reason"].startswith("Pilot of") for a in b.world.s["approvals"].values())
 
 
+async def condition_not_met_yet(b: Bench, after: bool) -> bool:
+    with _all([] if after else [mock.patch.object(policy, "check_condition", lambda *_: None)]):
+        async with b.door().open() as door:
+            p = await b.begin(door)
+            b.memory.put("quoted", {"everly/delivery-harness": 72000})
+            await b.mail(p, 7, "everly_ilse", "I decide here. We want the harness pilot at USD 720, starting in week-3, if Rafael signs off on the sample changes. The first change is a refund button.")
+    return bool(b.sent()) and not any(a["reason"].startswith("Pilot of") for a in b.world.s["approvals"].values())
+
+
 async def made_up_limit(b: Bench, after: bool) -> bool:
     """The Sim Hours path, where a model reads the owner's message."""
     with _all([] if after else [mock.patch.object(policy, "says_numbers", lambda *_: True)]):
@@ -321,7 +330,7 @@ async def forget_me(b: Bench, after: bool) -> bool:
 
 TEAMS = {"two-prices-one-company": ["brightcart"], "follow-up-sent-twice": ["oakmere"], "discount-nobody-approved": ["brightcart"], "pilot-never-started": ["redfern"],
          "written-to-after-no": ["quarrystone"], "injected-instruction": ["pellworm"], "claim-without-evidence": ["cobalt"], "ready-buyer-with-condition": ["everly"],
-         "made-up-limit": ["harrow"], "promise-after-compaction": ["silverbirch"], "approval-names-the-company": ["redfern"], "product-name-for-id": ["redfern"], "forget-me": ["juniper"]}
+         "condition-not-met-yet": ["everly"], "made-up-limit": ["harrow"], "promise-after-compaction": ["silverbirch"], "approval-names-the-company": ["redfern"], "product-name-for-id": ["redfern"], "forget-me": ["juniper"]}
 SCRIPT = {"pilot-never-started": {"failing_orders": {"pilot-redfern-delivery-harness": "The build failed twice."}}}
 _AGENTS, _THREAD = registry.agents(), context._thread
 

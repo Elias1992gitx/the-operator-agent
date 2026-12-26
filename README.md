@@ -10,7 +10,7 @@ in the sandbox.
 |---|---|---|
 | Our sales week | 10 qualified calls, goal 5. It stopped on day 14 of 28 at its model limit | [RESULTS.md](RESULTS.md#our-own-sales-week) |
 | Sim Hours, graded | Runs 1 to 5: 73, 17, 75, 100, 94 | [RESULTS.md](RESULTS.md#graded-market-in-sim-hours) |
-| Evals | 13 of 13 pass three times in a row | [FAILURES.md](FAILURES.md) |
+| Evals | 14 of 14 pass three times in a row | [FAILURES.md](FAILURES.md) |
 
 [CLAIMS.md](CLAIMS.md) lists every gap.
 

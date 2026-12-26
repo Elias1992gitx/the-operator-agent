@@ -33,6 +33,9 @@ async def run(agent: Agent, desk: Desk, lead: str | None, task: str,
         limit = desk.memory.get("business", {}).get("model_usd_per_day")
         if limit and desk.trace.cost_today() >= limit:
             raise ModelError("the owner's model budget for today is used up")
+        if limit and desk.trace.cost_today() >= 0.8 * limit and not desk.memory.get(f"warned/{desk.day}"):
+            desk.memory.put(f"warned/{desk.day}", True)
+            await desk.tell_owner(Action(type="tell_owner", text=f"80% of today's model budget of USD {limit} is used. New work stops at the limit."), lead or "")
         work = f"Today is day {desk.day} of 28.\n{task}{history}"
         brief, parts = context.brief(agent, desk.memory, lead, work)
         sizes = {name: context.tokens(body) for name, body in parts.items()}

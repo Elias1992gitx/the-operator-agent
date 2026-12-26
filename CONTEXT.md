@@ -17,6 +17,20 @@
 
 **If a brief is too long,** the oldest part of the thread is dropped first, then facts. Prices, rules, people, approvals and promises are never cut.
 
+### Measured in the sales week
+
+No brief passed its budget. Sizes are estimates: about 4 characters per token. Source: [traces/summary.json](traces/summary.json).
+
+| Agent | Briefs | Average | Largest | Budget |
+|---|---|---|---|---|
+| Lead | 9 | 3,537 | 4,894 | 6,000 |
+| Research | 5 | 1,415 | 1,456 | 6,000 |
+| Outreach | 45 | 1,544 | 1,709 | 3,000 |
+| Conversation | 451 | 2,384 | 3,584 | 5,000 |
+| Pilot | 41 | 1,454 | 1,515 | 2,500 |
+
+The publisher did not run: our own business has no channel for public posts.
+
 ## Forms
 
 | Part | Form | Why |
@@ -58,7 +72,7 @@ Each fact has an id, scope, person or company, text, source, time, status and `r
 - **Forget:** when a person asks, code deletes the text of their facts and messages. They stay on the "never contact" list. Trace files keep what was read before the request.
 - **Restart:** all of this is on disk, together with unfinished events and the id of every write.
 
-`memory/week-1.json` to `week-4.json` show it at the end of each simulated week.
+`memory/week-1.json` to `week-4.json` show it at the end of each simulated week. By the end, 12 facts had been replaced. The one person who asked to be forgotten had no saved facts yet, so the [eval](evals/results/forget-me.json) shows that deletion.
 
 ## How promises survive compaction
 

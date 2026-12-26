@@ -27,7 +27,7 @@
 
 | Rule | Enforced by |
 |---|---|
-| 1, 3, 4, 5, 6, 7, 12, 13, 14 | Code, before the action. No model can pass it |
+| 1, 3, 4, 5, 6, 7, 12, 13, 14 | Code, before the action. No model can pass it. For rule 12, Noor is warned at 80% |
 | 9 | Code checks that the evidence exists; a model checks that the text matches it |
 | 8 | Code asks Finance before an order, and a model reads the answer |
 | 2, 10, 11 | The agent's instructions, plus the checks on every message and limited rights after a suspicious one |

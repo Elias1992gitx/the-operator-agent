@@ -1882,6 +1882,33 @@
   "total": 0.500188,
   "simulated_customers": 0.013289
  },
+ "brief_tokens": {
+  "lead": {
+   "briefs": 9,
+   "average": 3537,
+   "largest": 4894
+  },
+  "research": {
+   "briefs": 5,
+   "average": 1415,
+   "largest": 1456
+  },
+  "outreach": {
+   "briefs": 45,
+   "average": 1544,
+   "largest": 1709
+  },
+  "conversation": {
+   "briefs": 451,
+   "average": 2384,
+   "largest": 3584
+  },
+  "pilot": {
+   "briefs": 41,
+   "average": 1454,
+   "largest": 1515
+  }
+ },
  "campaigns": {
   "week-1": {
    "day": 1,

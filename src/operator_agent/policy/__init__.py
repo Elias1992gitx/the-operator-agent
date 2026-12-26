@@ -158,6 +158,25 @@ def check_stage(memory: Memory, lead: str, stage: str, day: int) -> None:
         raise Denied(f"the company is already {now}; only a booked call or an order moves it on")
 
 
+_CONDITION = re.compile(
+    r"\b(?:if|once|provided(?: that)?|as long as|as soon as|subject to|after|when)\s+(?!you\b|we\b|i\b|it\b|that\b|this\b)[^.?!\n]{0,60}?"
+    r"\b(?:agree\w*|sign\w*(?:[- ]off)?|approv\w+|(?:is|are) (?:happy|satisfied|ok|okay|fine)|confirm\w*|clear\w*)\b", re.I)
+
+
+def check_condition(memory: Memory, lead: str, person: str, proof: str) -> None:
+    """A yes that depends on a colleague is a yes only once that colleague has said so, in words that stand in the thread."""
+    thread = memory.get(f"thread/{lead}", [])
+    theirs = [m["text"] for m in thread if m["from"] == person][-2:]
+    condition = next((c[0] for t in reversed(theirs) if (c := _CONDITION.search(t))), "")
+    if not condition:
+        return
+    others = [m["text"] for m in thread if m["from"] not in ("us", person)]
+    if len(proof) >= 8 and any(_plain(proof) in _plain(t) for t in others):
+        return
+    raise Denied(f"their yes depends on this: {condition!r}. If the thread shows that it is met, order again and copy the colleague's exact words into condition_met. "
+                 "If not, do not order: ask that colleague, and tell the buyer that the order waits for them")
+
+
 def product_id(memory: Memory, said: str) -> str:
     """The product an agent means. In graded run 4 it wrote the name beside the id, and no price was found."""
     prices = memory.get("business", {}).get("prices", [])

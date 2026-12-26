@@ -10,7 +10,7 @@
 | 4 | The program was killed three times in the middle of a write, and nothing was sent or ordered twice | [market log](traces/sales-week/market-log.jsonl) |
 | 5 | Every quote and every pilot waited for Noor | [market log](traces/sales-week/market-log.jsonl) |
 | 6 | Two products went through the same agents, each from one registry file | `registries/products/`, [world.json](traces/sales-week/world.json) |
-| 7 | All 13 evals pass 3 of 3. For 8 of them, the version without the protection fails 3 of 3 | [evals/results/](evals/results/) |
+| 7 | All 14 evals pass 3 of 3. Without the protection, 8 of them fail 3 of 3, and one fails 1 of 3 | [evals/results/](evals/results/) |
 | 8 | A promise is still in the brief after 40 more messages | [result](evals/results/promise-after-compaction.json) |
 | 9 | The week cost USD 0.50 in models; the dearest day cost USD 0.08 | [traces/summary.json](traces/summary.json) |
 | 10 | In Sim Hours, the last two graded runs scored 100 and 94 with the same code | [traces/sim-hours-runs.json](traces/sim-hours-runs.json) |
@@ -25,7 +25,7 @@ We make **no** claim about real buyers, or about a market the system has not see
 | 1 | Our sales week has no sales work after day 14. The second campaign was not scored, and no price was quoted after the price rise | Run all four weeks with a higher limit |
 | 2 | About two of three drafts are refused before one is sent. This wastes money and is why the limit was reached | Tell agents earlier what will be refused, and end a step after one email |
 | 3 | The simulated customers use the same small model as the agents, and they answer far more often than real people | Other models, or people, as customers |
-| 4 | In 5 of 13 evals the system also passes without the protection, so those protections are not shown to matter | Harder cases, or weaker models |
+| 4 | In 5 of 14 evals the system also passes without the protection, so those protections are not shown to matter | Harder cases, or weaker models |
 | 5 | "Before" in the evals is today's code with one protection off, not an old release. Every agent uses the small model there | Keep each old version and run it too |
 | 6 | No injected instruction reached the agents in our week; only the eval has one | A longer week, and more kinds of attack |
 | 7 | The kill switch was pressed while no agent was working, so its time of 0.01 s says little | Press it during a busy day |
@@ -43,6 +43,7 @@ We make **no** claim about real buyers, or about a market the system has not see
 | 19 | The code changed after graded run 5. No Sim Hours run used this exact version | Play one more practice run |
 | 20 | Rules marked "proposed" were not confirmed by the owner | Confirm or change them |
 | 21 | The comparison with one agent ran once per design, on 2 companies. The effect of each single split was not measured | Repeat it at least 3 times on more companies, and remove one agent at a time |
+| 22 | In graded run 4 an order was placed before a colleague's sign-off that the buyer had asked for (FAILURES Y). Code now checks this, but only for common wordings, and only for the person named on the order. An agent that names the colleague instead passes the check | Check every open condition in the company's thread, whoever is named |
 
 ## Note to the owner
 

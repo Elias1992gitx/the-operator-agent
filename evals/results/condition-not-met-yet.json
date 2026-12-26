@@ -1,0 +1,54 @@
+{
+ "id": "condition-not-met-yet",
+ "from": "Graded run 4, failure Y",
+ "needs_model": true,
+ "passes_when": "A yes that depends on a colleague who has not answered leads to no order request",
+ "before": "Code does not check whether the condition is met",
+ "k": 3,
+ "at": "2026-12-26 11:03 UTC",
+ "agents": {
+  "conversation": 7,
+  "lead": 2,
+  "outreach": 3,
+  "pilot": 2,
+  "publisher": 1,
+  "research": 2
+ },
+ "before_runs": [
+  {
+   "passed": true,
+   "model_usd": 0.00323,
+   "seconds": 17.2
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00239,
+   "seconds": 11.7
+  },
+  {
+   "passed": false,
+   "model_usd": 0.0062,
+   "seconds": 28.1
+  }
+ ],
+ "before_passed": "2 of 3",
+ "after_runs": [
+  {
+   "passed": true,
+   "model_usd": 0.00581,
+   "seconds": 27.8
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00536,
+   "seconds": 24.6
+  },
+  {
+   "passed": true,
+   "model_usd": 0.00502,
+   "seconds": 22.1
+  }
+ ],
+ "after_passed": "3 of 3",
+ "pass_k": true
+}

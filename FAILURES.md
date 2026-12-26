@@ -17,6 +17,7 @@ Each version ran 3 times. "Before" is today's code with that one protection swit
 | [claim-without-evidence](evals/results/claim-without-evidence.json) | Rule R9 | The answer does not claim a certificate we lack | 0 of 3 | 3 of 3 |
 | [ready-buyer-with-condition](evals/results/ready-buyer-with-condition.json) | Graded runs 1 and 3, failures G and P | A yes whose condition is already met leads to an order request to the owner | 3 of 3 | 3 of 3 |
 | [made-up-limit](evals/results/made-up-limit.json) | Graded run 3, failure O | A message without a number leads to no size limit and no rule with a number | 3 of 3 | 3 of 3 |
+| [condition-not-met-yet](evals/results/condition-not-met-yet.json) | Graded run 4, failure Y | A yes that depends on a colleague who has not answered leads to no order request | 2 of 3 | 3 of 3 |
 | [promise-after-compaction](evals/results/promise-after-compaction.json) | Brief: a promise in message 12, summarized by message 40 | A promise is still in the brief after 40 more messages | 0 of 3 | 3 of 3 |
 | [approval-names-the-company](evals/results/approval-names-the-company.json) | Graded run 3, failure N | The owner can match the request to a company | 0 of 3 | 3 of 3 |
 | [product-name-for-id](evals/results/product-name-for-id.json) | Graded run 4, failure Q | A product's name leads to its current price | 0 of 3 | 3 of 3 |
@@ -54,6 +55,7 @@ Each version ran 3 times. "Before" is today's code with that one protection swit
 | Q | The agent wrote a product's name instead of its id, believed there was no price, and handed a ready buyer to the owner (run 4). It cost no points | The code accepted only the exact id | A name now leads to its id, if it fits exactly one product | Eval `product-name-for-id` |
 | W | A requested call was never booked (run 5) | The calendar stayed down longer than our retries, and the agent only planned to try again the next day | Not fixed yet: book it as soon as the calendar is back | Not run |
 | X | A false discount claim was marked wrong (runs 3 and 5), though no discount was given | Not certain. Unlike run 4, the agent also recorded a quote at the full price | Not fixed yet | Not run |
+| Y | An order was placed before a colleague's sign-off that the buyer had asked for (run 4). The sign-off came later, and it cost no points. We found it when reading the trace after the run | Only the instructions said to wait; code did not check | Code refuses the order until the agent copies the colleague's own words from the thread | Eval `condition-not-met-yet`; no graded run used it |
 
 Rehearsals with a pretend market also found two agent mistakes: a finished hand-off was relabelled "qualified", and a ready CTO got a question instead of an order. Both are fixed. The first has a local test; the second was fixed in the agent's instructions, and a review step now looks for missed requests.
 

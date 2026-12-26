@@ -84,7 +84,7 @@ Each entry is checked against its schema before use. One shared executor runs ev
 
 ## Observability
 
-Each step records its trigger, agent and version, every part of its brief, model, tokens, cost, reason, action and result. A part that repeats is stored once and named by its hash.
+Each step of an agent records its trigger, version, every part of its brief, model, tokens, cost, reason, action and result. A part that repeats is stored once and named by its hash.
 
 ## Learning
 

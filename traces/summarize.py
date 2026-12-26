@@ -64,6 +64,8 @@ def summarize() -> dict[str, Any]:
                      "per_agent": {a: round(sum(x.get(a, 0) for x in by_day.values()), 6) for a in sorted({a for x in by_day.values() for a in x})},
                      "total": round(sum(s.get("cost_usd") or 0 for s in steps), 6),
                      "simulated_customers": round(sum(x.get("cost_usd") or 0 for x in market if "market_model" in x), 6)},
+        "brief_tokens": {a: {"briefs": len(v), "average": sum(v) // len(v), "largest": max(v)} for a in ("lead", "research", "outreach", "conversation", "pilot")
+                         if (v := [sum(s["context_tokens"].values()) for s in steps if s.get("agent") == a and s.get("context_tokens")])},
         "campaigns": json.loads((HERE.parent / "memory/week-4.json").read_text())["campaigns"],
         "writes_done": dict(Counter(x["tool"] for x in done)),
         "trace_lines": len(steps),

@@ -35,20 +35,21 @@
  "after_runs": [
   {
    "passed": true,
-   "model_usd": 0.01876,
-   "seconds": 86.1
+   "model_usd": 0.00816,
+   "seconds": 39.7
   },
   {
    "passed": true,
-   "model_usd": 0.00722,
-   "seconds": 38.4
+   "model_usd": 0.01096,
+   "seconds": 56.6
   },
   {
    "passed": true,
-   "model_usd": 0.00693,
-   "seconds": 39.2
+   "model_usd": 0.01442,
+   "seconds": 78.3
   }
  ],
  "after_passed": "3 of 3",
- "pass_k": true
+ "pass_k": true,
+ "note": "The 'after' runs were repeated once code began to check that a condition is met (case condition-not-met-yet). The 'before' runs are from an hour earlier."
 }

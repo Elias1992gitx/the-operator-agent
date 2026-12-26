@@ -32,6 +32,7 @@ class Action(BaseModel):
     agent: str = ""
     kind: str = "fact"
     replaces: str = ""
+    condition_met: str = ""
 
 
 GUIDE = {
@@ -44,7 +45,7 @@ GUIDE = {
     "set_stage": '{"type":"set_stage","stage":"contacted|qualified|declined|closed_lost","reason":..}',
     "quote": 'record a quote at the current price: {"type":"quote","person":id,"product":id}',
     "request_discount": 'ask the owner about a discount: {"type":"request_discount","person":id,"product":id,"discount_pct":n,"reason":..}',
-    "order_pilot": 'order a pilot they agreed to (code checks if the owner must approve it first): {"type":"order_pilot","person":id who agreed,"product":id,"start_week":like "week-3","text":what the customer wants done,"reason":who agreed and why}',
+    "order_pilot": 'order a pilot they agreed to (code checks if the owner must approve it first): {"type":"order_pilot","person":id who agreed,"product":id,"start_week":like "week-3","text":what the customer wants done,"reason":who agreed and why,"condition_met":only if their yes depended on a colleague: the exact words of that colleague in the thread}',
     "hand_to_owner": '{"type":"hand_to_owner","reason":the concrete business reason}',
     "publish_post": 'one public post: {"type":"publish_post","text":..,"evidence_ids":[..]}',
     "assign": '{"type":"assign","agent":"outreach|conversation","lead":id,"text":instruction}',
@@ -365,6 +366,7 @@ class Desk:
             raise Denied("an order needs a start_week and what the customer wants done")
         if not re.fullmatch(r"week-[1-4]", a.start_week):
             raise Denied("start_week is a week of the month: week-1, week-2, week-3 or week-4. Use the one they named")
+        policy.check_condition(self.memory, lead, a.person, a.condition_met)
         discount = self.memory.get("discounts", {}).get(f"{lead}/{a.product}", {})
         price = discount.get("price_cents") or policy.price_of(self.memory, a.product)
         check = await self.check_order(a, lead, price)

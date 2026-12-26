@@ -136,6 +136,31 @@ async def test_a_customer_always_hears_that_their_pilot_failed(desk, monkeypatch
     assert "The customer knows" in open(desk.world.log_path).read()
 
 
+def test_a_yes_that_depends_on_a_colleague(desk):
+    say = lambda person, text: desk.memory.append("thread/everly", {"day": 1, "from": person, "to": "us", "text": text})  # noqa: E731
+    say("everly_ilse", "We want the pilot if Rafael signs off on it.")
+    with pytest.raises(Denied, match="depends on this"):
+        policy.check_condition(desk.memory, "everly", "everly_ilse", "")
+    with pytest.raises(Denied, match="depends on this"):  # invented words, and the buyer's own words, are no proof
+        policy.check_condition(desk.memory, "everly", "everly_ilse", "Rafael signs off on it")
+    say("everly_rafael", "I looked at it and I am happy with the changes.")
+    policy.check_condition(desk.memory, "everly", "everly_ilse", "I am happy with the changes")
+    say("redfern_idris", "x")
+    desk.memory.put("thread/redfern", [{"day": 1, "from": "redfern_idris", "to": "us", "text": "I agree. Please order it if you can start in week 3."}])
+    policy.check_condition(desk.memory, "redfern", "redfern_idris", "")
+
+
+async def test_the_owner_is_warned_before_the_daily_limit(desk, monkeypatch):
+    async def ask(*_, **__):
+        return agents.Step(actions=[], done=True), {"model": "scripted", "tokens_in": 1, "tokens_out": 1, "cost_usd": 0.0}
+
+    monkeypatch.setattr(agents, "ask", ask)
+    monkeypatch.setattr(desk.trace, "cost_today", lambda: 4.9)
+    for _ in range(2):
+        await agents.run(registry.agents()["conversation"], desk, "redfern", "Answer")
+    assert open(desk.world.log_path).read().count("80% of today's model budget") == 1
+
+
 async def test_a_first_email_carries_the_approved_lines(desk):
     desk.memory.put("template", {"must_include": ["All my references so far are simulated, not real clients."]})
     await desk.send_message(Action(type="send_message", person="oakmere_jonas", text="Hello Jonas"), "oakmere")
